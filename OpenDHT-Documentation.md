@@ -1,5 +1,5 @@
-# Introduction
-## DHTs
+## Introduction
+### DHTs
 OpenDHT implements a [Distributed Hash Table (DHT)](https://en.wikipedia.org/wiki/Distributed_hash_table) of the [Kademlia](https://en.wikipedia.org/wiki/Kademlia) kind.
 A DHT can be viewed as a distributed dictionary: it provides access to a common shared key->value data-store, distributed over participating nodes.
 
@@ -7,7 +7,7 @@ From a user perspective, a DHT essentially provides a map interface, with two ma
 
 The Kademlia DHT algorithm allows to contact only `O(log(n))` nodes for a get or put operation, n being the number of nodes in the network. This property makes DHTs very scalable as demonstrated, for instance, by the mainline BitTorrent DHT running with tens of millions of nodes. Kademlia DHTs define the distance between keys or between keys and node IDs as XOR and use an iterative search algorithm.
 
-## OpenDHT implementation
+### OpenDHT implementation
 
 OpenDHT is a C++11 rewrite of a robust and popular [BitTorrent DHT implementation in C](https://github.com/jech/dht) by Juliusz Chroboczek, used for instance by the Transmission BitTorrent client. However it doesn't aim for BitTorrent compatibility, because of the limited features of the public API (notably the constrain to be only able to store IP addresses).
 
@@ -22,9 +22,10 @@ Signed values retrieved from the DHT are automatically checked and will only be 
 
 The identity layer also publishes a (usually self-signed) certificate on the DHT that can be used to encrypt data for other nodes. Encrypted values are always signed, and the signature is part of the encrypted data, which means that only the recipient can know who signed a value. For this reason, like standard non-signed values, encrypted values can't be edited.
 
-# The OpenDHT API
+## The OpenDHT API
 
-OpenDHT uses the `::dht` c++ namespace and is composed by a few major classes :
-* `dht::Dht` is the class implementing the actual distributed hash table and providing basic operations.
-* `dht::SecureDht` is a superclass of `dht::Dht` that will automatically check signed values (for _get_ and _listen_ operations), decrypt encrypted values (that are encrypted for us), and provide an interface to publish signed or encrypted values.
-* `dht::DhtRunner` provides a thread-safe interface to an instance of SecureDht.
+OpenDHT uses the `::dht` C++ namespace and is composed by a few major classes :
+* `dht::Dht` is the class implementing the actual distributed hash table and providing basic operations. It requires an already-open UDP socket to send packets, and the `Dht::periodic` method must be called regularly.
+* `dht::SecureDht` is a superclass of `dht::Dht` that exposes its APIs and will automatically check signed values (for _get_ and _listen_ operations), decrypt encrypted values (that are encrypted for us), and provide an interface to publish signed or encrypted values.
+* `dht::DhtRunner` provides a thread-safe interface to SecureDht and manages UDP sockets. DhtRunner is what most applications will want to use: the instance can be safely shared to be used independently by various components or threads. DhtRunner can launch a dedicated thread, or be integrated in the program main loop.
+
