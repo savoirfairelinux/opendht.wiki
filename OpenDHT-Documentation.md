@@ -24,8 +24,38 @@ The identity layer also publishes a (usually self-signed) certificate on the DHT
 
 ## The OpenDHT API
 
-OpenDHT uses the `::dht` C++ namespace and is composed by a few major classes :
-* `dht::Dht` is the class implementing the actual distributed hash table and providing basic operations. It requires an already-open UDP socket to send packets, and the `Dht::periodic` method must be called regularly.
-* `dht::SecureDht` is a superclass of `dht::Dht` that exposes its APIs and will automatically check signed values (for _get_ and _listen_ operations), decrypt encrypted values (that are encrypted for us), and provide an interface to publish signed or encrypted values.
-* `dht::DhtRunner` provides a thread-safe interface to SecureDht and manages UDP sockets. DhtRunner is what most applications will want to use: the instance can be safely shared to be used independently by various components or threads. DhtRunner can launch a dedicated thread, or be integrated in the program main loop.
+OpenDHT uses the `dht` C++ namespace and is composed by a few major classes :
+* **Infohash** represents a node ID or a key, which are 20 bytes/160 bits bitstrings. Infohash instances can be compared with the comparison operator ==, and their relative distance computed using xorCmp.
+* **Value** represents a value potentially stored on the DHT. `dht::Value` is the result type of get operations and the argument type of put operations. A `dht::Value` can be easily built from any binary object, for instance using the constructor `dht::Value::Value(std::vector<uint8_t>)`.
+* **Dht** is the class implementing the actual distributed hash table and providing basic operations. It requires an already-open UDP socket to send packets, and the `Dht::periodic` method must be called regularly and when a packet is received.
+* **SecureDht** is a superclass of `dht::Dht` that exposes its APIs and will automatically check signed values (for _get_ and _listen_ operations), decrypt encrypted values (that are encrypted for us), and provide additional methods to publish signed or encrypted values.
+* **DhtRunner** provides a thread-safe interface to SecureDht and manages UDP sockets. DhtRunner is what most applications will want to use: the instance can be safely shared to be used independently by various components or threads, and networking stuff will be managed for the program. DhtRunner can launch a dedicated thread or be integrated in the program main loop.
 
+### dht::Dht
+This class provides the core API. Important methods are:
+* **Constructor**
+ 
+`Dht::Dht(int s, int s6, const InfoHash& id)`
+ 
+The constructor takes open IPv4, IPv6 UDP sockets used to send packets, and the node ID.
+* **Get**
+ 
+`void Dht::get(const InfoHash& key, GetCallback cb, DoneCallback donecb=nullptr, Value::Filter=...);`
+ 
+Get will initiate a search on the network. The get operation takes two mandatory arguments: the key/infohash of the values to retrieve, and a callback function to receive the result. The callback will be called multiple times with various values when they are found on the network. An optional "done callback" allows the application to be informed of operation completion (success or failure). An optional filter allows to pre-filter values according to user-defined rules. Callbacks and filters are `std::function`s.
+* **Put**
+
+`void Dht::put(const InfoHash& key, const std::shared_ptr<Value>& value, DoneCallback cb=nullptr);`
+
+Put will publish a value on the network. The put operation takes two mandatory arguments: the key/infohash and the value to store. An optional "done callback" allows the application to be informed when the put operation is complete (the value have been successfully announced, or an error happened).
+* **Listen**
+
+`size_t Dht::listen(const InfoHash& key, GetCallback cb, Value::Filter = ...);`
+
+Listen behaves similarly to get, however even after the search is complete the callback will be called every-time values are changed on the network for the key, until the callback returns false or the operation is canceled with `bool cancelListen(const InfoHash& key, size_t token)` where token is the return value from listen;
+
+### dht::SecureDht
+(to be done)
+
+### dht::DhtRunner
+(to be done)
