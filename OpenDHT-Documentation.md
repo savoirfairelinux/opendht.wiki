@@ -31,6 +31,14 @@ OpenDHT uses the `dht` C++ namespace and is composed by a few major classes :
 * **SecureDht** is a superclass of `dht::Dht` that exposes its APIs and will automatically check signed values (for _get_ and _listen_ operations), decrypt encrypted values (that are encrypted for us), and provide additional methods to publish signed or encrypted values.
 * **DhtRunner** provides a thread-safe interface to SecureDht and manages UDP sockets. DhtRunner is what most applications will want to use: the instance can be safely shared to be used independently by various components or threads, and networking stuff will be managed for the program. DhtRunner can launch a dedicated thread or be integrated in the program main loop.
 
+Also note that get/listen operations take a callback argument of type **GetCallback**, defined as:
+
+`std::function<bool(const std::vector<std::shared_ptr<Value>>& values)>`
+
+Many operations also use an "operation completed" callback **DoneCallback**, defined as:
+
+`std::function<void(bool success)>`
+
 ### dht::Dht
 This class provides the core API. Important methods are:
 * **Constructor**
@@ -42,7 +50,7 @@ The constructor takes open IPv4, IPv6 UDP sockets used to send packets, and the 
  
 `void Dht::get(const InfoHash& key, GetCallback cb, DoneCallback donecb=nullptr, Value::Filter=...);`
  
-Get will initiate a search on the network. The get operation takes two mandatory arguments: the key/infohash of the values to retrieve, and a callback function to receive the result. The callback will be called multiple times with various values when they are found on the network. An optional "done callback" allows the application to be informed of operation completion (success or failure). An optional filter allows to pre-filter values according to user-defined rules. Callbacks and filters are `std::function`s.
+Get will initiate a search on the network. The get operation takes two mandatory arguments: the key/infohash of the values to retrieve, and a callback function to receive the result. The callback will be called multiple times with various values when they are found on the network or until the callback returns false. An optional "done callback" allows the application to be informed of operation completion (success or failure). An optional filter allows to pre-filter values according to user-defined rules. Callbacks and filters are `std::function`s.
 * **Put**
 
 `void Dht::put(const InfoHash& key, const std::shared_ptr<Value>& value, DoneCallback cb=nullptr);`
