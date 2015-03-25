@@ -21,3 +21,10 @@ An optional public-key cryptography ("identity") layer was also added on top of 
 Signed values retrieved from the DHT are automatically checked and will only be presented to the user if the signature verification succeeds. 
 
 The identity layer also publishes a (usually self-signed) certificate on the DHT that can be used to encrypt data for other nodes. Encrypted values are always signed, and the signature is part of the encrypted data, which means that only the recipient can know who signed a value. For this reason, like standard non-signed values, encrypted values can't be edited.
+
+# The OpenDHT API
+
+OpenDHT uses the `::dht` c++ namespace and is composed by a few major classes :
+* `dht::Dht` is the class implementing the actual distributed hash table and providing basic operations.
+* `dht::SecureDht` is a superclass of `dht::Dht` that will automatically check signed values (for _get_ and _listen_ operations), decrypt encrypted values (that are encrypted for us), and provide an interface to publish signed or encrypted values.
+* `dht::DhtRunner` provides a thread-safe interface to an instance of SecureDht.
