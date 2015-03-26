@@ -26,7 +26,7 @@ The identity layer also publishes a (usually self-signed) certificate on the DHT
 
 OpenDHT uses the `dht` C++ namespace and is composed by a few major classes :
 * **Infohash** represents a node ID or a key, which are 20 bytes/160 bits bitstrings. Infohash instances can be compared with the comparison operator ==, and their relative distance computed using xorCmp.
-* **Value** represents a value potentially stored on the DHT. `dht::Value` is the result type of get operations and the argument type of put operations. A `dht::Value` can be easily built from any binary object, for instance using the constructor `dht::Value::Value(std::vector<uint8_t>)`.
+* **Value** represents a value potentially stored on the DHT. `dht::Value` is the result type of get operations and the argument type of put operations. A `dht::Value` can be easily built from any binary object, for instance using the constructor `dht::Value::Value(const std::vector<uint8_t>&)` or C-style with `dht::Value::Value(const uint8_t* ptr, size_t len)`.
 * **Dht** is the class implementing the actual distributed hash table and providing basic operations. It requires an already-open UDP socket to send packets, and the `Dht::periodic` method must be called regularly and when a packet is received.
 * **SecureDht** is a superclass of `dht::Dht` that exposes its APIs and will automatically check signed values (for _get_ and _listen_ operations), decrypt encrypted values (that are encrypted for us), and provide additional methods to publish signed or encrypted values.
 * **DhtRunner** provides a thread-safe interface to SecureDht and manages UDP sockets. DhtRunner is what most applications will want to use: the instance can be safely shared to be used independently by various components or threads, and networking stuff will be managed for the program. DhtRunner can launch a dedicated thread or be integrated in the program main loop.
@@ -49,18 +49,58 @@ The constructor takes open IPv4, IPv6 UDP sockets used to send packets, and the 
 * **Get**
  
 `void Dht::get(const InfoHash& key, GetCallback cb, DoneCallback donecb=nullptr, Value::Filter=...);`
- 
+
 Get will initiate a search on the network. The get operation takes two mandatory arguments: the key/infohash of the values to retrieve, and a callback function to receive the result. The callback will be called multiple times with various values when they are found on the network or until the callback returns false. An optional "done callback" allows the application to be informed of operation completion (success or failure). An optional filter allows to pre-filter values according to user-defined rules. Callbacks and filters are `std::function`s.
+
+Example using Dht::get:
+```c++
+//node is a running instance of dht::Dht
+node.get(
+    dht::InfoHash::get("some_key"),
+    [](const std::vector<std::shared_ptr<dht::Value>>& values) {
+        for (const auto& v : values)
+            std::cout << "Got value: " << v << std::endl;
+        return true; // keep looking for values
+    },
+    [](bool success) {
+        std::cout << "Get finished with " << (success ? "success" : "failure") << std::endl;
+    }
+);
+```
+
 * **Put**
 
 `void Dht::put(const InfoHash& key, const std::shared_ptr<Value>& value, DoneCallback cb=nullptr);`
 
 Put will publish a value on the network. The put operation takes two mandatory arguments: the key/infohash and the value to store. An optional "done callback" allows the application to be informed when the put operation is complete (the value have been successfully announced, or an error happened).
+Example using Dht::put:
+```c++
+const char* my_data = "42 cats";
+
+//node is a running instance of dht::Dht
+node.put(
+    dht::InfoHash::get("some_key"),
+    dht::Value((const uint8_t*)my_data, std::strlen(my_data))
+);
+```
+
 * **Listen**
 
 `size_t Dht::listen(const InfoHash& key, GetCallback cb, Value::Filter = ...);`
 
-Listen behaves similarly to get, however even after the search is complete the callback will be called every-time values are changed on the network for the key, until the callback returns false or the operation is canceled with `bool cancelListen(const InfoHash& key, size_t token)` where token is the return value from listen;
+Listen behaves similarly to get, however even after the search is complete the callback will be called every-time values are changed on the network for the key, until the callback returns false or the operation is canceled with `bool cancelListen(const InfoHash& key, size_t token)` where token is the return value from listen.
+
+Example using Dht::listen:
+```c++
+node.listen(
+    dht::InfoHash::get("some_key"),
+    [](const std::vector<std::shared_ptr<dht::Value>>& values) {
+        for (const auto& v : values)
+            std::cout << "Found value: " << v << std::endl;
+        return true; // keep looking for values
+    }
+);
+```
 
 ### dht::SecureDht
 (to be done)
