@@ -43,12 +43,17 @@ Many operations also use an "operation completed" callback **DoneCallback**, def
 This class provides the core API. Important methods are:
 * **Constructor**
  
-`Dht::Dht(int s, int s6, const InfoHash& id)`
+```c++
+Dht::Dht(int s, int s6, const InfoHash& id)
+```
  
-The constructor takes open IPv4, IPv6 UDP sockets used to send packets, and the node ID.
+The constructor takes open IPv4, IPv6 UDP sockets used to send packets, and the node ID. At least one open socket must be provided for the Dht instance to be considered running. If a valid socket is not provided the value `-1` should be passed instead.
+
 * **Get**
  
-`void Dht::get(const InfoHash& key, GetCallback cb, DoneCallback donecb=nullptr, Value::Filter=...);`
+```c++
+void Dht::get(const InfoHash& key, GetCallback cb, DoneCallback donecb={}, Value::Filter={});
+```
 
 Get will initiate a search on the network. The get operation takes two mandatory arguments: the key/infohash of the values to retrieve, and a callback function to receive the result. The callback will be called multiple times with various values when they are found on the network or until the callback returns false. An optional "done callback" allows the application to be informed of operation completion (success or failure). An optional filter allows to pre-filter values according to user-defined rules. Callbacks and filters are `std::function`s.
 
@@ -59,7 +64,7 @@ node.get(
     dht::InfoHash::get("some_key"),
     [](const std::vector<std::shared_ptr<dht::Value>>& values) {
         for (const auto& v : values)
-            std::cout << "Got value: " << v << std::endl;
+            std::cout << "Got value: " << *v << std::endl;
         return true; // keep looking for values
     },
     [](bool success) {
@@ -70,7 +75,9 @@ node.get(
 
 * **Put**
 
-`void Dht::put(const InfoHash& key, const std::shared_ptr<Value>& value, DoneCallback cb=nullptr);`
+```c++
+void Dht::put(const InfoHash& key, const std::shared_ptr<Value>& value, DoneCallback cb=nullptr);
+```
 
 Put will publish a value on the network. The put operation takes two mandatory arguments: the key/infohash and the value to store. An optional "done callback" allows the application to be informed when the put operation is complete (the value have been successfully announced, or an error happened).
 Example using Dht::put:
@@ -86,9 +93,11 @@ node.put(
 
 * **Listen**
 
-`size_t Dht::listen(const InfoHash& key, GetCallback cb, Value::Filter = ...);`
+```c++
+size_t Dht::listen(const InfoHash& key, GetCallback cb, Value::Filter = ...);
+```
 
-Listen behaves similarly to get, however even after the search is complete the callback will be called every-time values are changed on the network for the key, until the callback returns false or the operation is canceled with `bool cancelListen(const InfoHash& key, size_t token)` where token is the return value from listen.
+Listen behaves similarly to get, however even after the search is complete the callback will be called every-time values are changed on the network for the key, until the callback returns false or the operation is canceled with `bool cancelListen(const InfoHash& key, size_t token)` where token is the return value from listen. Calling cancelListen has the same effect as returning false from the callback.
 
 Example using Dht::listen:
 ```c++
@@ -96,8 +105,8 @@ auto key = dht::InfoHash::get("some_key");
 auto token = node.listen(key,
     [](const std::vector<std::shared_ptr<dht::Value>>& values) {
         for (const auto& v : values)
-            std::cout << "Found value: " << v << std::endl;
-        return true; // keep looking for values
+            std::cout << "Found value: " << *v << std::endl;
+        return true; // keep listening
     }
 );
 
@@ -106,7 +115,24 @@ node.cancelListen(key, token);
 ```
 
 ### dht::SecureDht
-(to be done)
+This class extends dht::Dht, and provides the same API methods (get, put, listen). It adds a public-key cryptography layer on top of the DHT.
+
+Values provided to the user by `::get` and `::listen` through GetCallback are checked beforehand: if the value is signed, its signature is checked, and the value is dropped if the signature verification fails. Similarly, encrypted values are provided decrypted to user callback functions if the instance can decrypt them. Values that can't be decrypted are dropped and not presented to the user.
+
+The user can know if a value was encrypted by checking the `recipient` field of the value (which should be our public key ID).
+
+Normal (not encrypted nor signed) values are treated as they would normally be by the plain Dht class.
+
+Additionally to this behavior difference with Dht, SecureDht adds a few methods:
+* **PutSigned**
+```c++
+void putSigned(const InfoHash& hash, const std::shared_ptr<Value>& val, DoneCallback callback);
+```
+
+* **PutEncrypted**
+```c++
+void putEncrypted(const InfoHash& hash, const InfoHash& to, std::shared_ptr<Value> val, DoneCallback callback);
+```
 
 ### dht::DhtRunner
 (to be done)
