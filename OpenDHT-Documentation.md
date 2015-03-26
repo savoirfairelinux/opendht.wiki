@@ -25,7 +25,7 @@ The identity layer also publishes a (usually self-signed) certificate on the DHT
 ## The OpenDHT API
 
 OpenDHT uses the `dht` C++ namespace and is composed by a few major classes :
-* **Infohash** represents key or a node ID, which are 20 bytes/160 bits bitstrings. Infohash instances can be compared with the comparison operator ==. The user can compute hashes from strings or binary data using static methods `Infohash::get()`.
+* **Infohash** represents a key or a node ID, which are 20 bytes/160 bits bitstrings. Infohash instances can be compared with the comparison operator ==. The user can compute hashes from strings or binary data using static methods `Infohash::get()`.
 * **Value** represents a value potentially stored on the DHT. `dht::Value` is the result type of get operations and the argument type of put operations. A `dht::Value` can be easily built from any binary object, for instance using the constructor `dht::Value::Value(const std::vector<uint8_t>&)` or C-style with `dht::Value::Value(const uint8_t* ptr, size_t len)`.
 * **Dht** is the class implementing the actual distributed hash table and providing basic operations. It requires an already-open UDP socket to send packets, and the `Dht::periodic` method must be called regularly and when a packet is received.
 * **SecureDht** is a superclass of `dht::Dht` that exposes its APIs and will automatically check signed values (for _get_ and _listen_ operations), decrypt encrypted values (that are encrypted for us), and provide additional methods to publish signed or encrypted values.
