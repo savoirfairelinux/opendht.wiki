@@ -92,14 +92,17 @@ Listen behaves similarly to get, however even after the search is complete the c
 
 Example using Dht::listen:
 ```c++
-node.listen(
-    dht::InfoHash::get("some_key"),
+auto key = dht::InfoHash::get("some_key");
+auto token = node.listen(key,
     [](const std::vector<std::shared_ptr<dht::Value>>& values) {
         for (const auto& v : values)
             std::cout << "Found value: " << v << std::endl;
         return true; // keep looking for values
     }
 );
+
+// later
+node.cancelListen(key, token);
 ```
 
 ### dht::SecureDht
