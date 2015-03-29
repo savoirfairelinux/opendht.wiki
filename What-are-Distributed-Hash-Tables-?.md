@@ -1,4 +1,5 @@
 OpenDHT implements a [Distributed Hash Table (DHT)](https://en.wikipedia.org/wiki/Distributed_hash_table) of the [Kademlia](https://en.wikipedia.org/wiki/Kademlia) kind.
+
 A DHT can be viewed as a dictionary distributed over a network: it provides access to a common shared key->value data-store, distributed over participating nodes with great performance and scalability.
 
 From a user perspective, a DHT essentially provides a map interface, with two main operations: `put(key, value)` and `get(key)`. Get will retrieve values stored at a certain key while put (often called _announce_) will store a value on the network. Note that many values can be stored under the same key.
