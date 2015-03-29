@@ -9,7 +9,7 @@ The Kademlia DHT algorithm allows to contact only `O(log(n))` nodes for a get op
 
 Every node in the network has a random ID (of 160 bits for OpenDHT). Every value stored on the network has a randomly distributed ID of the same length.
 
-Kademlia DHTs define XOR as the distance between keys or between keys and node IDs, and use an iterative search algorithm working as follow.
+Kademlia DHTs define XOR as the distance operator between keys or between keys and node IDs, and use an iterative search algorithm working as follow.
 
 Every node maintains a routing table of known node IDs and their IP.
 
