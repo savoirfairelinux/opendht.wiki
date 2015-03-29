@@ -14,3 +14,5 @@ Kademlia DHTs define XOR as the distance between keys or between keys and node I
 Every node maintains a routing table of known node IDs and their IP.
 
 To find the nodes globally responsible for the storage of key H, a node S will contact the nodes in his table that are the closest to H according to the XOR metric. Requests include the key H and answers include values for H (if any) and IDs and IPs of new nodes closest to H. Those new closest nodes are then contacted until there is no new closest node.
+
+The same iterative process is used when a new node enter the network : the node performs the algorithm with its own node ID to find neighbors. By doing so, contacted neighbors will then also be aware of the new node.
