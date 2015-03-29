@@ -2,7 +2,7 @@ OpenDHT is a C++11 rewrite of a robust and popular [BitTorrent DHT implementatio
 
 The API was modified from the mainline BitTorrent DHT to add the following features:
 * Ability to store arbitrary values of sizes up to 64kB.
-* A _listen_ operation, similar to _get_, that informs the requesting node of changes of values at a provided key for a few minutes. This avoid the need to pool for changes every seconds when looking for changes.
+* A _listen_ operation, similar to _get_, that informs the requesting node of changes of values at a provided key for a few minutes. This avoid the need to pool for changes every seconds.
 * A value ID to distinguish different values stored under the same key (which was not needed when values where just IP addresses).
 * A value type, attached to every value, that allows different policies to be applied to different values. For instance, a value type may specify that values are expired after 5 minutes, or that they can only be accepted or edited according to some arbitrary rules. Note that all nodes need to know about a given value type for the policy to be applied consistently, so the set of supported types is somehow part of the protocol. Nodes treat unknown value types with the default policy.
 
