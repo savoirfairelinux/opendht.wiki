@@ -1,6 +1,6 @@
 ## Introduction
 
-OpenDHT is a C++11 rewrite of a robust and popular [DHT implementation in C](https://github.com/jech/dht) by Juliusz Chroboczek.
+OpenDHT is a C++11 Kademlia distributed hash table implementation.
 
 The core DHT API offers the following features:
 * Distributed shared key->value data-store.
