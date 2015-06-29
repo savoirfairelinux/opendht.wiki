@@ -25,9 +25,9 @@ OpenDHT uses the `dht` C++ namespace and is composed by a few major classes :
 * **Value** represents a value potentially stored on the DHT. `dht::Value` is the result type of get operations and the argument type of put operations. A `dht::Value` can be easily built from any binary object, for instance using the constructor `dht::Value::Value(const std::vector<uint8_t>&)` or C-style with `dht::Value::Value(const uint8_t* ptr, size_t len)`.
 * **Dht** is the class implementing the actual distributed hash table and providing basic operations. It requires an already-open UDP socket to send packets. When used alone, the `Dht::periodic` method must be called regularly and when a packet is received.
 * **SecureDht** is a superclass of `dht::Dht` that exposes its APIs and will transparently check signed values (for _get_ and _listen_ operations), decrypt encrypted values (that we can decrypt), and provide additional methods to publish signed or encrypted values.
-* **DhtRunner** provides a thread-safe interface to SecureDht and manages UDP sockets. DhtRunner is what most applications will want to use: the instance can be safely shared to be used independently by various components or threads, and networking stuff will be managed for the program. DhtRunner can launch a dedicated thread or be integrated in the program main loop.
+* **DhtRunner** provides a thread-safe interface to SecureDht and manages UDP sockets. DhtRunner is what most applications implementing OpenDHT should use: the instance can be safely shared to be used independently by various components or threads, with networking managed transparently. DhtRunner can launch a dedicated thread or be integrated in the program main loop.
 
-Note that get/listen operations take a callback argument of type **GetCallback**, defined as:
+Get/listen operations take a callback argument of type **GetCallback**, defined as:
 
 `std::function<bool(const std::vector<std::shared_ptr<Value>>& values)>`
 
@@ -38,7 +38,7 @@ Many operations also use an "operation completed" callback **DoneCallback**, def
 ### dht::Dht
 This class provides the core API. Important methods are:
 * **Constructor**
- 
+
 ```c++
 Dht::Dht(int s, int s6, const InfoHash& id)
 ```
@@ -51,7 +51,7 @@ The constructor takes open IPv4, IPv6 UDP sockets used to send packets, and the 
 void Dht::get(const InfoHash& key, GetCallback cb, DoneCallback donecb={}, Value::Filter={});
 ```
 
-Get will initiate a search on the network. The get operation takes two mandatory arguments: the key/infohash of the values to retrieve, and a callback function to receive the result. The callback will be called multiple times with various values when they are found on the network or until the callback returns false. An optional "done callback" allows the application to be informed of operation completion (success or failure). An optional filter allows to pre-filter values according to user-defined rules. Callbacks and filters are `std::function`s.
+Get will initiate a search on the network to find values associated with the provided `key`. Results will be provided during the search through the second argument `cb`. The callback will be called multiple times with new values when they are found on the network or until the callback returns false. An optional "done callback" allows the application to be informed of operation completion (success or failure), after which no further callback is called and callbacks are destroyed (maybe releasing attached context). An optional `filter` allows to pre-filter values according to user-defined rules. Callbacks and filters are `std::function`s.
 
 Example using Dht::get:
 ```c++
@@ -93,7 +93,7 @@ node.put(
 size_t Dht::listen(const InfoHash& key, GetCallback cb, Value::Filter = ...);
 ```
 
-Listen behaves similarly to get, however even after the search is complete the callback will be called every-time values are changed on the network for the key, until the callback returns false or the operation is canceled with `bool cancelListen(const InfoHash& key, size_t token)` where token is the return value from listen. Calling cancelListen has the same effect as returning false from the callback.
+Listen will look for change of values for a provided `key`, calling the provided callback function `cb` every time there is a new or changed value stored at key, until the callback returns false or the operation is canceled with `bool cancelListen(const InfoHash& key, size_t token)`, where `token` is the return value from `listen`. Calling `cancelListen` has the same effect as returning false from the callback.
 
 Example using Dht::listen:
 ```c++
@@ -111,15 +111,15 @@ node.cancelListen(key, token);
 ```
 
 ### dht::SecureDht
-This class extends dht::Dht, and provides the same API methods (get, put, listen). It adds a public-key cryptography layer on top of the DHT.
+This class extends dht::Dht, and provides the same API methods (get, put, listen). It adds a public-key cryptography layer on top of the DHT. A user-provided or generated Identity (RSA key pair) will be used for signing and decrypting.
 
-Values provided to the user by `::get` and `::listen` through GetCallback are checked beforehand: if the value is signed, its signature is checked, and the value is dropped if the signature verification fails. Similarly, encrypted values are provided decrypted to user callback functions if the instance can decrypt them. Values that can't be decrypted are dropped and not presented to the user.
+Values returned to the user by `::get` and `::listen` are checked beforehand and filtered: signed values are dropped if their signature verification fails. Similarly, encrypted values that we can't decrypt are dropped, or provided decrypted to the user if we can.
 
-The user can know if a value was encrypted by checking the `recipient` field of the value (which should be our public key ID).
+The user can know if a value was encrypted by checking the `recipient` field of the Value (which should be our public key ID).
 
-Normal (not encrypted nor signed) values are treated as they would normally be by the plain Dht class.
+As a layer on top of `Dht`, `SecureDht` can also be used for plain values. Methods like `get` and `put` will behave the same as `Dht` for non-encrypted and non-signed values.
 
-Additionally to this behavior difference with Dht, SecureDht adds a few methods:
+Additionally, SecureDht adds a few methods:
 * **PutSigned**
 ```c++
 void putSigned(const InfoHash& hash, const std::shared_ptr<Value>& val, DoneCallback callback);
