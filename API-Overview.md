@@ -7,16 +7,14 @@ The core DHT API offers the following features:
 * IPv4 and IPv6 support.
 * Storage of arbitrary binary values up to 64 KB. Keys are 160 bits long.
 * Different values under a same key can be distinguished by a key-unique 64 bits ID.
-* Every value also has a "value type". The set of supported "value types" is hardcoded and known by every node.
-* Each value type defines potentially complex storage, edition and expiration policies.
-* The default value type allows storage of any value but permits no value edition.
+* Every value also has a "value type". Each value type defines potentially complex storage, edition and expiration policies, allowing  for instance different value expiration times. The set of supported "value types" is hardcoded and known by every node.
 
-Note that OpenDHT is not compatible with the Mainline DHT use by Bittorrent (which only stores IP addresses).
+Note that OpenDHT is not compatible with the Mainline Bittorrent DHT (which only stores IP addresses).
 
-An optional public-key cryptography ("identity") layer was also added on top of the DHT and uses the value type system introduced above. This layer allows to put signed data on the DHT. Signed values can then be edited, only by their owner (as verified cryptographically).
+An optional public-key cryptography ("identity") layer was also built on top of the DHT. This layer allows to put signed or encrypted data on the DHT. Signed values can then be edited, only by their owner (as verified cryptographically).
 Signed values retrieved from the DHT are automatically checked and will only be presented to the user if the signature verification succeeds.
 
-The identity layer also publishes a (usually self-signed) certificate on the DHT that can be used to encrypt data for other nodes. Encrypted values are always signed, and the signature is part of the encrypted data, so that only the recipient can know who signed the value. For this reason, like other non-signed values, encrypted values can't be edited (storage nodes can't check the identity of the author).
+The identity layer also publishes a (usually self-signed) certificate on the DHT that can be used to encrypt data for other nodes. Encrypted values are always signed, and the signature is part of the encrypted data, so that only the recipient can know who signed the value. For this reason, like other non-signed values, encrypted values can't be edited (because storage nodes can't check the identity of the author).
 
 ## The OpenDHT API
 
