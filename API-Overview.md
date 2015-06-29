@@ -42,8 +42,10 @@ This class provides the core API. Important methods are:
 ```c++
 Dht::Dht(int s, int s6, const InfoHash& id)
 ```
- 
+
 The constructor takes open IPv4, IPv6 UDP sockets used to send packets, and the node ID. At least one open socket must be provided for the Dht instance to be considered running. If a valid socket is not provided the value `-1` should be passed instead.
+
+Most apps implementing OpenDHT should use the class DhtRunner that will instantiate Dht, handle networking transparently and provide a thread-safe interface to the dht instance.
 
 * **Get**
  
