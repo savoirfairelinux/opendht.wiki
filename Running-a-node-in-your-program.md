@@ -1,9 +1,9 @@
-A DHT node can be run "standalone" or using the helper class dht::DhtRunner (recommended).
+A DHT node can be implemented in C++ to run "standalone" or using the helper class dht::DhtRunner (recommended).
 
 ### Running a node with `dht::DhtRunner`
 The class `dht::DhtRunner` provides a thread-safe access to the running DHT instance and also manages network sockets.
 
-`DhtRunner` actually runs an instance of `dht::SecureDHT` so that all "crypto" methods are available.
+`DhtRunner` actually runs an instance of `dht::SecureDHT` so that all "crypto" methods are also made available. This means you will need to provide or generate an Identity (RSA key pair) to run the node.
 
 ```c++
 dht::DhtRunner node;
