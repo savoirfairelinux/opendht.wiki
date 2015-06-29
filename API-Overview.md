@@ -13,10 +13,10 @@ The core DHT API offers the following features:
 
 Note that OpenDHT is not compatible with the Mainline DHT use by Bittorrent (which only stores IP addresses).
 
-An optional public-key cryptography ("identity") layer was also added on top of the DHT and uses the value type system introduced above. When used, this layer allows to put signed data on the DHT. Signed values can then only be edited by their owner.
+An optional public-key cryptography ("identity") layer was also added on top of the DHT and uses the value type system introduced above. This layer allows to put signed data on the DHT. Signed values can then be edited, only by their owner (as verified cryptographically).
 Signed values retrieved from the DHT are automatically checked and will only be presented to the user if the signature verification succeeds.
 
-The identity layer also publishes a (usually self-signed) certificate on the DHT that can be used to encrypt data for other nodes. Encrypted values are always signed, and the signature is part of the encrypted data, which means that only the recipient can know who signed the value. For this reason, like standard non-signed values, encrypted values can't be edited (storage nodes can't check the identity of the author).
+The identity layer also publishes a (usually self-signed) certificate on the DHT that can be used to encrypt data for other nodes. Encrypted values are always signed, and the signature is part of the encrypted data, so that only the recipient can know who signed the value. For this reason, like other non-signed values, encrypted values can't be edited (storage nodes can't check the identity of the author).
 
 ## The OpenDHT API
 
