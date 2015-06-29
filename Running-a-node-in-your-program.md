@@ -1,4 +1,4 @@
-A DHT node can be implemented in C++ to run "standalone" or using the helper class dht::DhtRunner (recommended).
+A DHT node can be implemented in C++ as an instance of the `dht::Dht` class, running standalone, integrated in your program main loop and using provided sockets, or by using the helper class dht::DhtRunner (recommended).
 
 ### Running a node with `dht::DhtRunner`
 The class `dht::DhtRunner` provides a thread-safe access to the running DHT instance and also manages network sockets.
@@ -28,7 +28,8 @@ void run(in_port_t port, const crypto::Identity identity, bool threaded = false,
 * `identity` is the RSA keypair to use for the crypto layer. An new keypair can be generated with `dht::crypto::generateIdentity()`.
 * `threaded` defines if a new thread will be launched to run the DHT. If `true`, no further action is required to have a working DHT. If false (default), `DhtRunner::loop()` has to be called regularly.
 * `status_cb` is a status callback informing about the connection state of the DHT (connecting, connected..) for both IPv4 and IPv6.
-Calling `run` while the instance is already running will have no effect.
+
+Calling `run` while the instance is already running has no effect.
 
 ### Joining an existing network
 
