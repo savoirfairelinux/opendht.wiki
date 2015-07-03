@@ -1,9 +1,9 @@
-A DHT node can be implemented in C++ as an instance of the `dht::Dht` class, running standalone, integrated in your program main loop and using provided sockets, or by using the helper class dht::DhtRunner (recommended).
+A DHT node can be implemented in C++ as an instance of the `dht::Dht` class standalone, integrated in your program main loop, or by using the helper class dht::DhtRunner (recommended).
 
 ### Running a node with `dht::DhtRunner`
 The class `dht::DhtRunner` provides a thread-safe access to the running DHT instance and also manages network sockets.
 
-`DhtRunner` actually runs an instance of `dht::SecureDHT` so that all "crypto" methods are also made available. This means you will need to provide or generate an Identity (RSA key pair) to run the node.
+`DhtRunner` actually runs an instance of `dht::SecureDht` so that all "crypto" methods are also made available, which requires to provide or generate an Identity (RSA key pair) to run the node.
 
 ```c++
 dht::DhtRunner node;
@@ -12,7 +12,7 @@ dht::DhtRunner node;
 // generated RSA key pair, and listen on port 4222.
 node.run(4222, dht::crypto::generateIdentity(), true);
 
-//...
+// use the node...
 
 // stop the node
 node.join();
