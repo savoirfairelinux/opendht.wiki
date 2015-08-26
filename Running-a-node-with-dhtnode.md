@@ -2,7 +2,7 @@ dhtrunner is a command-line utility to run, control and monitor an OpenDHT node.
 
 ## Running dhtnode
 
-`dhtnode -p port -b [bootstrap.hostname bootstrap.ip] ...`
+`dhtnode -p port -b [bootstrap.hostname:port] ...`
 
 for instance:
 
