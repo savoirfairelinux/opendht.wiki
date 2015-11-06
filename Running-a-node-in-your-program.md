@@ -3,7 +3,7 @@ A DHT node can be implemented in C++ as an instance of the `dht::Dht` class stan
 ### Running a node with `dht::DhtRunner`
 The class `dht::DhtRunner` provides a thread-safe access to the running DHT instance and also manages network sockets.
 
-`DhtRunner` actually runs an instance of `dht::SecureDht` so that all "crypto" methods are also made available, which requires to provide or generate an Identity (RSA key pair) to run the node.
+`DhtRunner` actually runs an instance of `dht::SecureDht` so that cryptographic operations are made available. An identity (RSA key pair) can be optionally provided to sign/encrypt values (see `DhtRunner::run`).
 
 ```c++
 dht::DhtRunner node;
