@@ -9,6 +9,7 @@ Build is currently tested on various GNU/Linux (including Ubuntu) and OS X.
 OpenDHT dependencies are:
 * msgpack-c 1.0+, used for data serialization.
 * GnuTLS 3.1+, used for cryptographic operations.
+* Nettle 2.4+, a GnuTLS dependency for crypto.
 * Readline, an optional dependency for the DHT tools.
 * Cython, an optional dependency for the Python bindings.
 
@@ -19,11 +20,17 @@ Msgpack-c is not packaged in Debian and Ubuntu so it has to be built separately.
 
 Note that in Ubuntu 14.04, the GnutTLS 3.2 package name is libgnutls28.
 
+Build were tested on:
+* Ubuntu 14.04 LTS
+* Kali2
+* Elementary Os Freya
+* Raspbian (Raspberry Pi - ARM)
+
 ```bash
-# Install GnuTLS 3 and Readline, Ubuntu 14.10+
-sudo apt-get install libreadline-dev libgnutls-dev
-# Install GnuTLS 3 and Readline, Ubuntu 14.04
-# sudo apt-get install libreadline-dev libgnutls28-dev
+# Install GnuTLS 3, Readline and Nettle, Ubuntu 14.10+
+sudo apt-get install libreadline-dev nettle-dev libgnutls-dev
+# Install GnuTLS 3, Readline and Nettle, Ubuntu 14.04
+# sudo apt-get install libreadline-dev nettle-dev libgnutls28-dev
 
 # Install python binding dependencies
 sudo apt-get install cython3 python3-dev
@@ -35,6 +42,16 @@ tar -xzf msgpack-1.2.0.tar.gz
 cd msgpack-1.2.0 && mkdir build && cd build
 cmake -DMSGPACK_CXX11=ON -DMSGPACK_BUILD_EXAMPLES=OFF ..
 make -j
+sudo make install
+
+#  Optional msgpack-c build instructions
+sudo apt-get install build-essential libtool
+git clone https://github.com/msgpack/msgpack-c.git
+cd msgpack-c/
+export CXXFLAGS="$CXXFLAGS -std=c++11"
+./bootstrap
+./configure
+make
 sudo make install
 ```
 
