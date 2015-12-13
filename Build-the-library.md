@@ -1,4 +1,5 @@
-## Build requirements
+## Build tools
+Make sure you already have:
 * GCC 4.8+ or Clang/LLVM
 * autotools or cmake
 
@@ -6,14 +7,13 @@
 OpenDHT dependencies are:
 * msgpack-c 1.0+, used for data serialization.
 * GnuTLS 3.1+, used for cryptographic operations.
-* Nettle 2.4+, a GnuTLS dependency for crypto.
-* Readline, an optional dependency to build the DHT tools.
-* Cython, an optional dependency to build the Python bindings.
+* Readline, an optional dependency for the DHT tools.
+* Cython, an optional dependency for the Python bindings.
 
 ### Debian/Ubuntu
 Msgpack-c is not packaged in Debian and Ubuntu so it has to be built separately.
 
-Note that for Ubuntu 14.04, GnutTLS 3.2 package name is libgnutls28.
+Note that in Ubuntu 14.04, the GnutTLS 3.2 package name is libgnutls28.
 
 ```bash
 # Install GnuTLS 3, Ubuntu 14.10+
