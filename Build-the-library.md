@@ -69,12 +69,14 @@ sudo dnf install python3-Cython python3-devel redhat-rpm-config
 ```
 
 ### OS X
+Using CMake and a recent Clang/LLVM version is recommended on OS X.
+
 ```bash
 brew install gnutls msgpack
 ```
 
 ## Build
-### Using cmake
+### Using CMake
 
 ```bash
 # clone the repo
@@ -83,7 +85,7 @@ git clone https://github.com/savoirfairelinux/opendht.git
 # build and install
 cd opendht
 mkdir build && cd build
-cmake -DOPENDHT_PYTHON=ON ..
+cmake -DOPENDHT_PYTHON=ON -DCMAKE_INSTALL_PREFIX=/usr ..
 make -j
 sudo make install
 ```
@@ -91,7 +93,9 @@ Python bindings can be disabled by running `cmake` with `-DOPENDHT_PYTHON=OFF` i
 
 DHT Tools can be disabled by running `cmake` with `-DOPENDHT_BUILD_TOOLS=OFF`.
 
-### Using autotools
+The `/usr` install prefix is optional, it helps to build projects with OpenDHT without having to add `/usr/local/lib` in `LD_LIBRARY_PATH`.
+
+### Using Autotools
 
 ```bash
 # clone the repo
@@ -99,7 +103,7 @@ git clone https://github.com/savoirfairelinux/opendht.git
 
 # build and install
 cd opendht
-./autogen.sh && ./configure
+./autogen.sh && ./configure --prefix=/usr
 make
 sudo make install
 ```
