@@ -1,0 +1,86 @@
+## Build requirements
+* GCC 4.8+ or Clang/LLVM
+* autotools or cmake
+
+## Install dependencies
+OpenDHT dependencies are:
+* msgpack-c 1.0+, used for data serialization.
+* GnuTLS 3.1+, used for cryptographic operations.
+* Nettle 2.4+, a GnuTLS dependency for crypto.
+* Readline, an optional dependency to build the DHT tools.
+* Cython, an optional dependency to build the Python bindings.
+
+### Debian/Ubuntu
+Msgpack-c is not packaged in Debian and Ubuntu so it has to be built separately.
+
+Note that for Ubuntu 14.04, GnutTLS 3.2 package name is libgnutls28.
+
+```bash
+# Install GnuTLS 3, Ubuntu 14.10+
+sudo apt-get install libgnutls-dev
+# Install GnuTLS 3, Ubuntu 14.04
+# sudo apt-get install libgnutls28-dev
+# Install python binding dependencies
+sudo apt-get install cython3 python3-dev
+
+# Build and install msgpack-c 1.2
+sudo apt-get install cmake
+wget https://github.com/msgpack/msgpack-c/releases/download/cpp-1.2.0/msgpack-1.2.0.tar.gz
+tar -xzf msgpack-1.2.0.tar.gz
+cd msgpack-1.2.0 && mkdir build && cd build
+cmake -DMSGPACK_CXX11=ON -DMSGPACK_BUILD_EXAMPLES=OFF ..
+make -j
+sudo make install
+```
+
+### Fedora
+Msgpack-c 1.3 is currently available since **Fedora 23** in the updates-testing repo only.
+For previous Fedora versions, refer to the above instructions for Debian to install msgpack-c.
+
+```bash
+# Enable the testing repo
+sudo dnf config-manager --set-enabled updates-testing
+# Install GnuTLS and msgpack-c
+sudo dnf install readline-devel gnutls-devel msgpack-devel
+# Install python binding dependencies
+sudo dnf install python3-Cython python3-devel redhat-rpm-config
+```
+
+### OS X
+```bash
+brew install gnutls msgpack-c
+```
+
+## Build
+### Using cmake
+
+```bash
+# clone the repo
+git clone https://github.com/savoirfairelinux/opendht.git
+
+# build and install
+cd opendht
+mkdir build && cd build
+cmake -DOPENDHT_PYTHON=ON ..
+make -j
+sudo make install
+```
+Python bindings can be disabled by running `cmake` with `-DOPENDHT_PYTHON=OFF` instead of `-DOPENDHT_PYTHON=ON`.
+
+DHT Tools can be disabled by running `cmake` with `-DOPENDHT_BUILD_TOOLS=OFF`.
+
+### Using autotools
+
+```bash
+# clone the repo
+git clone https://github.com/savoirfairelinux/opendht.git
+
+# build and install
+cd opendht
+./autogen.sh && ./configure
+make
+sudo make install
+```
+Python bindings can be disabled by running `./configure` with the `--disable-python` option.
+
+DHT Tools can be disabled by running `./configure` with the `--disable-tools` option.
