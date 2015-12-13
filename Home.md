@@ -6,6 +6,7 @@ OpenDHT is a C++11 Kademlia distributed hash table implementation.
 
 ### Documentation
 
+* [Build the library](Build-the-library)
 * [What are Distributed Hash Tables ?](What-are-Distributed-Hash-Tables-%3F)
 * [API Overview](API-Overview)
 
