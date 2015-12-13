@@ -1,7 +1,8 @@
-## Build tools
-Make sure you already have:
+
+### Install build tools
+Build requirements are:
 * GCC 4.8+ or Clang/LLVM
-* autotools or cmake
+* Autotools or CMake
 
 ## Install dependencies
 OpenDHT dependencies are:
@@ -16,10 +17,11 @@ Msgpack-c is not packaged in Debian and Ubuntu so it has to be built separately.
 Note that in Ubuntu 14.04, the GnutTLS 3.2 package name is libgnutls28.
 
 ```bash
-# Install GnuTLS 3, Ubuntu 14.10+
-sudo apt-get install libgnutls-dev
-# Install GnuTLS 3, Ubuntu 14.04
-# sudo apt-get install libgnutls28-dev
+# Install GnuTLS 3 and Readline, Ubuntu 14.10+
+sudo apt-get install libreadline-dev libgnutls-dev
+# Install GnuTLS 3 and Readline, Ubuntu 14.04
+# sudo apt-get install libreadline-dev libgnutls28-dev
+
 # Install python binding dependencies
 sudo apt-get install cython3 python3-dev
 
