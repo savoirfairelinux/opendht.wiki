@@ -3,9 +3,9 @@ dhtnode is a command-line utility included with OpenDHT to run, control and moni
 ## Running dhtnode
 
 `dhtnode [-p local_port] [-b bootstrap_host:port] [-i] [-v]`
-* `-p` allows to specify the local UDP port to bind (optional).
 * `-b` allows to specify a bootstrap node address.
-* `-i` will generate a DHT "identity" with the node (RSA key pair, and certificate published on the DHT).
+* `-p` allows to specify the local UDP port to bind (optional).
+* `-i` will generate a DHT "identity" with the node (RSA key pair, and certificate published on the DHT). Required to perform cryptographic operations (encrypt/sign values).
 * `-v` will enable debug logs for OpenDHT to standard output.
 
 for instance:
@@ -16,6 +16,9 @@ for instance:
 
 ### `help`
 Show a command list with usage.
+
+### `b {node_hostname:port}`
+Bootstrap/ping a DHT node. Similar to providing `-b host:port` as a command line parameter.
 
 ### `g {key}`
 Get values for `{key}`.
