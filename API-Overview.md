@@ -5,7 +5,7 @@ OpenDHT is a C++11 Kademlia distributed hash table implementation.
 The core DHT API offers the following features:
 * Distributed shared key->value data-store.
 * IPv4 and IPv6 support.
-* Storage of arbitrary binary values up to 64 KB. Keys are 160 bits long.
+* Storage of arbitrary binary values up to 128 KB. Keys are 160 bits long.
 * Different values under a same key can be distinguished by a key-unique 64 bits ID.
 * Every value also has a "value type". Each value type defines potentially complex storage, edition and expiration policies, allowing  for instance different value expiration times. The set of supported "value types" is hardcoded and known by every node.
 
