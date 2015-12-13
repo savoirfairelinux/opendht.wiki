@@ -12,6 +12,8 @@ OpenDHT dependencies are:
 * Readline, an optional dependency for the DHT tools.
 * Cython, an optional dependency for the Python bindings.
 
+Follow these instructions to install OpenDHT dependencies depending on your system:
+
 ### Debian/Ubuntu
 Msgpack-c is not packaged in Debian and Ubuntu so it has to be built separately.
 
