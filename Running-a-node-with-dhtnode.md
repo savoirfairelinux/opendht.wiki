@@ -1,4 +1,4 @@
-dhtrunner is a command-line utility to run, control and monitor an OpenDHT node.
+dhtnode is a command-line utility included with OpenDHT to run, control and monitor an OpenDHT node.
 
 ## Running dhtnode
 
