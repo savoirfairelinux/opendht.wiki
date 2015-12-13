@@ -35,23 +35,13 @@ sudo apt-get install libreadline-dev nettle-dev libgnutls-dev
 # Install python binding dependencies
 sudo apt-get install cython3 python3-dev
 
-# Build and install msgpack-c 1.2
-sudo apt-get install cmake
-wget https://github.com/msgpack/msgpack-c/releases/download/cpp-1.2.0/msgpack-1.2.0.tar.gz
-tar -xzf msgpack-1.2.0.tar.gz
-cd msgpack-1.2.0 && mkdir build && cd build
+# Build and install msgpack-c 1.3
+sudo apt-get install build-essential cmake
+wget https://github.com/msgpack/msgpack-c/releases/download/cpp-1.3.0/msgpack-1.3.0.tar.gz
+tar -xzf msgpack-1.3.0.tar.gz
+cd msgpack-1.3.0 && mkdir build && cd build
 cmake -DMSGPACK_CXX11=ON -DMSGPACK_BUILD_EXAMPLES=OFF ..
 make -j
-sudo make install
-
-#  Optional msgpack-c build instructions
-sudo apt-get install build-essential libtool
-git clone https://github.com/msgpack/msgpack-c.git
-cd msgpack-c/
-export CXXFLAGS="$CXXFLAGS -std=c++11"
-./bootstrap
-./configure
-make
 sudo make install
 ```
 
