@@ -48,7 +48,7 @@ Most apps implementing OpenDHT should use the class DhtRunner that will instanti
 * **Get**
  
 ```c++
-void Dht::get(const InfoHash& key, GetCallback cb, DoneCallback donecb={}, Value::Filter={});
+void Dht::get(const InfoHash& key, GetCallback cb, DoneCallback donecb={}, Value::Filter = {});
 ```
 
 Get will initiate a search on the network to find values associated with the provided `key`. Results will be provided during the search through the second argument `cb`. The callback will be called multiple times with new values when they are found on the network or until the callback returns false. An optional "done callback" allows the application to be informed of operation completion (success or failure), after which no further callback is called and callbacks are destroyed (maybe releasing attached context). An optional `filter` allows to pre-filter values according to user-defined rules. Callbacks and filters are `std::function`s.
@@ -72,7 +72,7 @@ node.get(
 * **Put**
 
 ```c++
-void Dht::put(const InfoHash& key, const std::shared_ptr<Value>& value, DoneCallback cb=nullptr);
+void Dht::put(const InfoHash& key, const std::shared_ptr<Value>& value, DoneCallback cb = {});
 ```
 
 Put will publish a value on the network. The put operation takes two mandatory arguments: the key/infohash and the value to store. An optional "done callback" allows the application to be informed when the put operation is complete (the value have been successfully announced, or an error happened).
@@ -90,7 +90,7 @@ node.put(
 * **Listen**
 
 ```c++
-size_t Dht::listen(const InfoHash& key, GetCallback cb, Value::Filter = ...);
+size_t Dht::listen(const InfoHash& key, GetCallback cb, Value::Filter = {});
 ```
 
 Listen will look for change of values for a provided `key`, calling the provided callback function `cb` every time there is a new or changed value stored at key, until the callback returns false or the operation is canceled with `bool cancelListen(const InfoHash& key, size_t token)`, where `token` is the return value from `listen`. Calling `cancelListen` has the same effect as returning false from the callback.
