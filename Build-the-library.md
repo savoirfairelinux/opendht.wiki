@@ -1,8 +1,9 @@
-
 ### Install build tools
 Build requirements are:
 * GCC 4.8+ or Clang/LLVM
 * Autotools or CMake
+
+Build is currently tested on various GNU/Linux (including Ubuntu) and OS X.
 
 ## Install dependencies
 OpenDHT dependencies are:
@@ -42,7 +43,7 @@ For previous Fedora versions, refer to the above instructions for Debian to inst
 ```bash
 # Enable the testing repo
 sudo dnf config-manager --set-enabled updates-testing
-# Install GnuTLS and msgpack-c
+# Install GnuTLS, Readline and msgpack-c
 sudo dnf install readline-devel gnutls-devel msgpack-devel
 # Install python binding dependencies
 sudo dnf install python3-Cython python3-devel redhat-rpm-config
@@ -50,7 +51,7 @@ sudo dnf install python3-Cython python3-devel redhat-rpm-config
 
 ### OS X
 ```bash
-brew install gnutls msgpack-c
+brew install gnutls msgpack
 ```
 
 ## Build
