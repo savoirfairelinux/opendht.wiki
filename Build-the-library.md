@@ -40,7 +40,7 @@ sudo apt-get install build-essential cmake
 wget https://github.com/msgpack/msgpack-c/releases/download/cpp-1.3.0/msgpack-1.3.0.tar.gz
 tar -xzf msgpack-1.3.0.tar.gz
 cd msgpack-1.3.0 && mkdir build && cd build
-cmake -DMSGPACK_CXX11=ON -DMSGPACK_BUILD_EXAMPLES=OFF ..
+cmake -DMSGPACK_CXX11=ON -DMSGPACK_BUILD_EXAMPLES=OFF -DCMAKE_INSTALL_PREFIX=/usr ..
 make -j
 sudo make install
 ```
