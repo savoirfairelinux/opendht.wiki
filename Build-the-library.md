@@ -97,6 +97,6 @@ cd opendht
 make
 sudo make install
 ```
-Python bindings can be disabled by running `./configure` with the `--disable-python` option.
+Python bindings can be disabled by running `./configure` with the `--disable-python` argument.
 
-DHT Tools can be disabled by running `./configure` with the `--disable-tools` option.
+DHT Tools can be disabled by running `./configure` with the `--disable-tools` argument.
