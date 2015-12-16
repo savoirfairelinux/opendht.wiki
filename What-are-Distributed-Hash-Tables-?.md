@@ -12,7 +12,7 @@ Every node in the network chooses a random ID (of 160 bits for OpenDHT). Every v
 
 Kademlia DHTs define [XOR](https://en.wikipedia.org/wiki/Exclusive_or#Bitwise_operation) as the distance operator between node IDs or between keys and node IDs. The arbitrary defined "distance" between a node with ID `Na` and a value with key `Kb` can be computed as `d = Na XOR Kb`.
 
-Every node maintains a routing table of known node IDs and their IP. The routing table, a binary tree of node IDs, is divided in buckets containing a maximum of 8 nodes. Only the bucket containing the node' own ID will split to fit more nodes, so that the table of a node will contain a number of nodes proportional to `log(N)`, concentrated around the node ID (according to the XOR metric).
+Every node maintains a routing table of known node IDs and their IP. The routing table, a binary tree of node IDs, is divided in buckets containing a maximum of 8 nodes. Only the bucket containing the node' own ID will split to fit more nodes, so that the routing table will contain a number of nodes approximately proportional to `log(N)`, concentrated "around" (according to the XOR metric) the node ID.
 
 To find the nodes globally responsible of storage for a key H, a node S will contact the nodes in his table that are the closest to H according to the XOR metric. Requests include the key H and answers include values for H (if any) and IDs and IPs of new nodes closest to H. Those new closest nodes are then contacted until there is no new (uncontacted) closest node in answers.
 
