@@ -12,9 +12,9 @@ Every node in the network is identified by a randomly chosen ID (of 160 bits for
 
 Kademlia DHTs define [XOR](https://en.wikipedia.org/wiki/Exclusive_or#Bitwise_operation) as the distance operator between keys and node IDs. That means the arbitrary defined "distance" `d` between a node with ID `Na` and a value with key `Kb` can be computed as `d = Na XOR Kb`.
 
-Every node maintains a routing table of known node IDs and their IP. The routing table, a binary tree of node IDs, is divided in buckets containing a maximum of 8 nodes. Only the bucket containing the node' own ID will split to fit more nodes, so that the routing table will contain a number of nodes approximately proportional to `log(N)`, concentrated "around" (according to the XOR metric) the node ID.
+Every node has partial knowledge of the network by maintaining a routing table of known node IDs and their IP. The routing table, a binary tree of node IDs, is divided in buckets containing a maximum of 8 nodes. Only the bucket containing the node' own ID will split to fit more nodes, so that the routing table will contain a number of nodes approximately proportional to `log(N)`, concentrated "around" (according to the XOR metric) the node ID.
 
-To find the nodes globally responsible of storage for a key H, a node will contact the nodes in his table that are the closest to H according to the XOR metric. Requests include the key, H, and answers include values for H (if any) and IDs and IPs of nodes closest to H in their table. Those new known nodes are then contacted the same way, and so on, until all 8 known closest nodes have answered.
+Every node also stores some of the data. To find the nodes globally responsible of storage for a key H, a node will contact the nodes in his table that are the closest to H according to the XOR metric. Requests include the key, H, and answers include values for H (if any) and IDs and IPs of nodes closest to H in the answerer table. Those new known nodes are then contacted the same way, and so on, until all 8 known closest nodes have answered.
 
 The same iterative process is used when a new node joins the network: the node performs the algorithm with its own node ID as the key to find neighbours. By doing so, contacted neighbours will then also be aware of the new node and its IP through requests sent to them.
 
