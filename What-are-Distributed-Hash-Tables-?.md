@@ -4,13 +4,13 @@ A DHT can be viewed as a dictionary service distributed over a network: it provi
 
 From a user perspective, a DHT essentially provides a map interface, with two main operations: `put(key, value)` and `get(key)`. Get will retrieve values stored at a certain key while put (often called _announce_) will store a value on the network. Note that many values can be stored under the same key.
 
-The Kademlia DHT algorithm allows to contact only `O(log(n))` nodes for a get operation, n being the number of nodes in the network. This property makes DHTs very scalable as demonstrated, for instance, by the mainline BitTorrent DHT running with tens of millions of nodes.
+The Kademlia DHT algorithm allows to contact only `O(log(N))` nodes for a get operation, N being the number of nodes in the network. This property makes DHTs very scalable as demonstrated, for instance, by the mainline BitTorrent DHT running with tens of millions of nodes.
 
 ### Underlying principle
 
 Every node in the network chooses a random ID (of 160 bits for OpenDHT). Every value stored on the network is identified by a randomly distributed ID of the same size.
 
-Kademlia DHTs define [XOR](https://en.wikipedia.org/wiki/Exclusive_or#Bitwise_operation) as the distance operator between node IDs or between keys and node IDs. The arbitrary defined "distance" between a node with ID `Na` and a value with key `Kb` can be computed as `d = Na XOR Kb`.
+Kademlia DHTs define [XOR](https://en.wikipedia.org/wiki/Exclusive_or#Bitwise_operation) as the distance operator between keys and node IDs. That means the arbitrary defined "distance" `d` between a node with ID `Na` and a value with key `Kb` can be computed as `d = Na XOR Kb`.
 
 Every node maintains a routing table of known node IDs and their IP. The routing table, a binary tree of node IDs, is divided in buckets containing a maximum of 8 nodes. Only the bucket containing the node' own ID will split to fit more nodes, so that the routing table will contain a number of nodes approximately proportional to `log(N)`, concentrated "around" (according to the XOR metric) the node ID.
 
