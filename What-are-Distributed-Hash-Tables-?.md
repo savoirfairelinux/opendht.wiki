@@ -16,6 +16,6 @@ Every node maintains a routing table of known node IDs and their IP. The routing
 
 To find the nodes globally responsible of storage for a key H, a node S will contact the nodes in his table that are the closest to H according to the XOR metric. Requests include the key H and answers include values for H (if any) and IDs and IPs of new nodes closest to H. Those new closest nodes are then contacted until there is no new (uncontacted) closest node in answers.
 
-The same iterative process is used when a new node enter the network: the node performs the algorithm with its own node ID as H to find neighbors. By doing so, contacted neighbors will then also be aware of the new node and its IP through requests sent to them.
+The same iterative process is used when a new node enter the network: the node performs the algorithm with its own node ID as the key to find neighbours. By doing so, contacted neighbours will then also be aware of the new node and its IP through requests sent to them.
 
-This allows arbitrary nodes to read and write values by sending messages to the same 8 closest nodes to the target hash.
+This allows arbitrary nodes to read and write values on the distributed data store by sending messages to the same 8 nodes whose IDs are the closest to the target hash.
