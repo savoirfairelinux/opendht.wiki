@@ -33,7 +33,7 @@ sudo apt-get install libreadline-dev nettle-dev libgnutls-dev
 # sudo apt-get install libreadline-dev nettle-dev libgnutls28-dev
 
 # Install python binding dependencies
-sudo apt-get install cython3 python3-dev
+sudo apt-get install cython3 python3-dev python3-setuptools
 
 # Build and install msgpack-c 1.3
 sudo apt-get install build-essential cmake
