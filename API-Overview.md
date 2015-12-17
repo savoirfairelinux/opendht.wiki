@@ -132,4 +132,4 @@ void putEncrypted(const InfoHash& hash, const InfoHash& to, std::shared_ptr<Valu
 ```
 
 ### dht::DhtRunner
-(to be done)
+DhtRunner provides a thread-safe access to the running DHT instance and exposes all methods from SecureDht. See more information here : [Running a node in your program](Running-a-node-in-your-program)
