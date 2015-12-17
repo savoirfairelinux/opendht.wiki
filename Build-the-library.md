@@ -28,9 +28,9 @@ Build were tested on:
 
 ```bash
 # Install GnuTLS 3, Readline and Nettle, Ubuntu 14.10+
-sudo apt-get install libreadline-dev nettle-dev libgnutls-dev
+sudo apt-get install libncurses5-dev libreadline-dev nettle-dev libgnutls-dev
 # Install GnuTLS 3, Readline and Nettle, Ubuntu 14.04
-# sudo apt-get install libreadline-dev nettle-dev libgnutls28-dev
+# sudo apt-get install libncurses5-dev libreadline-dev nettle-dev libgnutls28-dev
 
 # Install python binding dependencies
 sudo apt-get install cython3 python3-dev python3-setuptools
