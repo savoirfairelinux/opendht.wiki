@@ -1,13 +1,4 @@
 This page explains how to perform data serialization when using the OpenDHT API, to store and retrieve structured data in a robust way from the distributed data store.
-```
-+----------------------+  msgpack   +------------------+    +--------------+
-| Structured user data |----------->| Binary user data |--->|              |
-+----------------------+            +------------------+    |              |
-                                                            |  dht::Value  |
-                                                 ---------->|              |
-                                                  metadata  |              |
-                                                            +--------------+
-```
 
 ### Building a `dht::Value` object
 
