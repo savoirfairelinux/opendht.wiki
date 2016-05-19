@@ -1,7 +1,5 @@
 ## Introduction
 
-OpenDHT is a C++11 Kademlia distributed hash table implementation.
-
 The core DHT API offers the following features:
 * Distributed shared key->value data-store.
 * IPv4 and IPv6 support.
@@ -22,6 +20,8 @@ OpenDHT uses the `dht` C++ namespace and is composed by a few major classes :
 * **Infohash** represents a key or a node ID, which are 20 bytes/160 bits bitstrings. Infohash instances can be compared with the comparison operator ==. The user can compute hashes from strings or binary data using static methods `Infohash::get()`, for instance `Infohash::get("my_key")` returns the SHA1 hash of the string "my_key".
 * **Value** represents a value potentially stored on the DHT. `dht::Value` is the result type of get operations and the argument type of put operations. A `dht::Value` can be easily built from any binary object, for instance using the constructor `dht::Value::Value(const std::vector<uint8_t>&)` or C-style with `dht::Value::Value(const uint8_t* ptr, size_t len)`.
 * **ValueType** defines how data is stored on the DHT : preservation time, storage and edition constraints etc. Every stored `Value` have an associated value type. Note that `ValueType` usually have no impact on data serialization.
+* **Value::Filter** is a class inheriting from `std::function<bool(Value&)>`. It lets you define whether a value should be returned to the user. It also defines some useful methods like `chain(Value::Filter&&)` and `chainOr(Value::Filter&&)`.
+* **Query** much like the filters, the `Query` lets you filter values, but also fields in each value. It pretty much defines an *SQL* `SELECT, WHERE` statements. In fact, one of it's constructors literally takes an SQL-ish fromatted string as parameter. Fields on which `SELECT` and `WHERE` operations are permitted are listed in `Value::Fields`. This is a subset of the fields a `Value` contains. *The most meaningful distinction between the query and the filter is that the query is going to be executed on the remote giving you a better control over the traffic triggered by your usage of the library.*
 * **Dht** is the class implementing the actual distributed hash table and providing basic operations. It requires an already-open UDP socket to send packets. When used alone, the `Dht::periodic` method must be called regularly and when a packet is received.
 * **SecureDht** is a child class of `dht::Dht` that exposes its APIs and will transparently check signed values (for _get_ and _listen_ operations), decrypt encrypted values (that we can decrypt), and provide additional methods to publish signed or encrypted values.
 * **DhtRunner** provides a thread-safe interface to SecureDht and manages UDP sockets. DhtRunner is what most applications implementing OpenDHT should use: the instance can be safely shared to be used independently by various components or threads, with networking managed transparently. DhtRunner can launch a dedicated thread or be integrated in the program main loop.
@@ -47,9 +47,9 @@ The constructor takes open IPv4, IPv6 UDP sockets used to send packets, and the 
 Most apps implementing OpenDHT should use the class DhtRunner that will instantiate Dht, handle networking transparently and provide a thread-safe interface to the dht instance.
 
 * **Get**
- 
+
 ```c++
-void Dht::get(const InfoHash& key, GetCallback cb, DoneCallback donecb={}, Value::Filter = {});
+void Dht::get(const InfoHash& key, GetCallback cb, DoneCallback donecb={}, Value::Filter f = {}, Query q = {});
 ```
 
 Get will initiate a search on the network to find values associated with the provided `key`. Results will be provided during the search through the second argument `cb`. The callback will be called multiple times with new values when they are found on the network or until the callback returns false. An optional "done callback" allows the application to be informed of operation completion (success or failure), after which no further callback is called and callbacks are destroyed (maybe releasing attached context). An optional `filter` allows to pre-filter values according to user-defined rules. Callbacks and filters are `std::function`s.
@@ -91,7 +91,7 @@ node.put(
 * **Listen**
 
 ```c++
-size_t Dht::listen(const InfoHash& key, GetCallback cb, Value::Filter = {});
+size_t Dht::listen(const InfoHash& key, GetCallback cb, Value::Filter q = {}, Query q = {});
 ```
 
 Listen will look for change of values for a provided `key`, calling the provided callback function `cb` every time there is a new or changed value stored at key, until the callback returns false or the operation is canceled with `bool cancelListen(const InfoHash& key, size_t token)`, where `token` is the return value from `listen`. Calling `cancelListen` has the same effect as returning false from the callback.
@@ -109,6 +109,65 @@ auto token = node.listen(key,
 
 // later
 node.cancelListen(key, token);
+```
+
+### Filters and queries
+
+Using a filter is pretty straightforward:
+
+```cpp
+Value::Id id = 5;
+auto filter = [id](Value& v) {
+    return v.id == id;
+};
+node.get(
+    dht::InfoHash::get("some_key"),
+    [](const std::vector<std::shared_ptr<dht::Value>>& values) {
+        for (const auto& v : values)
+            std::cout << "This value passed through the filter (its id is 5) " << *v << std::endl;
+        return true; // keep looking for values
+    },
+    [](bool success) {
+        std::cout << "Get finished with " << (success ? "success" : "failure") << std::endl;
+    }, filter
+);
+```
+
+As you can see, the `Value::Filter` class is really flexible. However, this filtering is only going to be processed on the local node upon receiving values in a response. What if you know that the storage you're interested in is hosting a high number of values and you don't want to trigger big traffic. *Use queries!* An equivalent to the last example, but using queries is as follows:
+
+```cpp
+Query q;
+q.setValueId(5); /* the same as Query q("SELECT * WHERE id=5"); */
+node.get(
+    dht::InfoHash::get("some_key"),
+    [](const std::vector<std::shared_ptr<dht::Value>>& values) {
+        for (const auto& v : values)
+            std::cout << "This value has passed through the remotes filters " << *v << std::endl;
+        return true; // keep looking for values
+    },
+    [](bool success) {
+        std::cout << "Get finished with " << (success ? "success" : "failure") << std::endl;
+    }, {}, q
+);
+```
+
+A query can tell if it is satisfied by another query. For e,g :
+
+```cpp
+Query q1;
+q.setValueId(5); // the whole value with id=5 will be sent
+
+Query q2;
+q.setValueType(10);
+q.setUserType("foo_type"); // q2 the same as
+                           // Query q("SELECT * WHERE value_type=10,user_type=foo_type");
+
+Query q3("SELECT id WHERE id=5"); // only the id=5 will be sent
+
+q1.isSatisfiedBy(q3); // false
+q2.isSatisfiedBy(q1); // false
+q3.isSatisfiedBy(q1); // true
+q2.isSatisfiedBy(q3); // false
 ```
 
 ### dht::SecureDht
