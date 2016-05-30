@@ -133,7 +133,7 @@ node.get(
 );
 ```
 
-**WARNING**: Until further updates, using a `SELECT <field>` statement where `<field>` is not `*` will produce inconsistent results. In other words, one should avoid using the selection feature until some enhancements are added.
+**WARNING**: *Until further updates, using a `SELECT <field>` statement where `<field>` is not `*` will produce inconsistent results. In other words, one should avoid using the selection feature until some enhancements are added.*
 
 As you can see, the `Value::Filter` class is really flexible. However, this filtering is only going to be processed on the local node upon receiving values in a response. What if you know that the storage you're interested in is hosting a high number of values and you don't want to trigger big traffic. *Use queries!* An equivalent to the last example, but using queries is as follows:
 
