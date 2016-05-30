@@ -192,5 +192,5 @@ void putSigned(const InfoHash& hash, const std::shared_ptr<Value>& val, DoneCall
 void putEncrypted(const InfoHash& hash, const InfoHash& to, std::shared_ptr<Value> val, DoneCallback callback);
 ```
 
-### dht::DhtRunnerjJ
+### dht::DhtRunner
 DhtRunner provides a thread-safe access to the running DHT instance and exposes all methods from SecureDht. See more information here : [Running a node in your program](Running-a-node-in-your-program)
