@@ -26,7 +26,7 @@ Build were tested on:
 * Elementary Os Freya
 * Raspbian (Raspberry Pi - ARM)
 
-```bash
+```sh
 # Install GnuTLS 3, Readline and Nettle, Ubuntu 14.10+
 sudo apt-get install libncurses5-dev libreadline-dev nettle-dev libgnutls-dev
 # Install GnuTLS 3, Readline and Nettle, Ubuntu 14.04
@@ -49,7 +49,7 @@ sudo make install
 Msgpack-c 1.3 is currently available since **Fedora 23** in the updates-testing repo only.
 For previous Fedora versions, refer to the above instructions for Debian to install msgpack-c.
 
-```bash
+```sh
 # Enable the testing repo
 sudo dnf config-manager --set-enabled updates-testing
 # Install GnuTLS, Readline and msgpack-c
@@ -61,14 +61,14 @@ sudo dnf install python3-Cython python3-devel redhat-rpm-config
 ### OS X
 Using CMake and a recent Clang/LLVM version is recommended on OS X.
 
-```bash
+```sh
 brew install gnutls msgpack
 ```
 
 ## Build
 ### Using CMake
 
-```bash
+```sh
 # clone the repo
 git clone https://github.com/savoirfairelinux/opendht.git
 
@@ -87,7 +87,7 @@ The `/usr` install prefix is optional, it helps to build projects with OpenDHT w
 
 ### Using Autotools
 
-```bash
+```sh
 # clone the repo
 git clone https://github.com/savoirfairelinux/opendht.git
 
@@ -100,3 +100,11 @@ sudo make install
 Python bindings can be disabled by running `./configure` with the `--disable-python` argument.
 
 DHT Tools can be disabled by running `./configure` with the `--disable-tools` argument.
+
+### Installing in diffrent root
+
+Using either build method shown above, you can safely install OpenDHT in a diffrent root directory in the standard way like so:
+```sh
+make DESTDIR=${SOME_DIR} install
+```
+Note that `${SOME_DIR}` must be an absolute path as stated in the [GNU standards](https://www.gnu.org/prep/standards/html_node/DESTDIR.html).
