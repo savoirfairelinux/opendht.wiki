@@ -30,6 +30,10 @@ Get/listen operations take a callback argument of type **GetCallback**, defined 
 
 `std::function<bool(const std::vector<std::shared_ptr<Value>>& values)>`
 
+Query operations take a callback argument of type **QueryCallback**, defined as:
+
+`std::function<bool(const std::vector<std::shared_ptr<FieldValueIndex>>& fields)>;`
+
 Many operations also use an "operation completed" callback **DoneCallback**, defined as:
 
 `std::function<void(bool success)>`
@@ -63,6 +67,30 @@ node.get(
         for (const auto& v : values)
             std::cout << "Got value: " << *v << std::endl;
         return true; // keep looking for values
+    },
+    [](bool success) {
+        std::cout << "Get finished with " << (success ? "success" : "failure") << std::endl;
+    }
+);
+```
+
+* **Query**
+
+```c++
+void Dht::get(const InfoHash& key, GetCallback cb, DoneCallback donecb={}, Value::Filter f = {}, Query q = {});
+```
+
+The query function behaves mostly like the Get except for its first callback argument and the the `Query` argument. The main reason for this existance of this function is to use the "SELECT" feature hidden behind the queries (see section on *Filters and queries*).
+
+Example using Dht::query:
+```c++
+//node is a running instance of dht::Dht
+node.query(
+    dht::InfoHash::get("some_key"),
+    [](const std::vector<std::shared_ptr<dht::FieldValueIndex>>& fields) {
+        for (const auto& i : fields)
+            std::cout << "Got index: " << *i << std::endl;
+        return true; // keep looking for field value index
     },
     [](bool success) {
         std::cout << "Get finished with " << (success ? "success" : "failure") << std::endl;
@@ -113,6 +141,8 @@ node.cancelListen(key, token);
 
 ### Filters and queries
 
+#### Filters
+
 Using a filter is pretty straightforward:
 
 ```cpp
@@ -133,13 +163,15 @@ node.get(
 );
 ```
 
-**WARNING**: _Until further updates, using a `SELECT <field>` statement where `<field>` is not `*` will produce inconsistent results. In other words, one should avoid using the selection feature until some enhancements are added._
+As you can see, the `Value::Filter` class is really flexible. However, this filtering is only going to be processed on the local node upon receiving values in a response. What if you know that the storage you're interested in is hosting a high number of values and you don't want to trigger big traffic. *Use queries!*
 
-As you can see, the `Value::Filter` class is really flexible. However, this filtering is only going to be processed on the local node upon receiving values in a response. What if you know that the storage you're interested in is hosting a high number of values and you don't want to trigger big traffic. *Use queries!* An equivalent to the last example, but using queries is as follows:
+#### Queries
+
+An equivalent to the last example, but using queries is as follows:
 
 ```cpp
-Query q;
-q.setValueId(5); /* the same as Query q("SELECT * WHERE id=5"); */
+Where w;
+w.id(5); /* the same as Where w("WHERE id=5"); */
 node.get(
     dht::InfoHash::get("some_key"),
     [](const std::vector<std::shared_ptr<dht::Value>>& values) {
@@ -149,20 +181,30 @@ node.get(
     },
     [](bool success) {
         std::cout << "Get finished with " << (success ? "success" : "failure") << std::endl;
-    }, {}, q
+    }, {}, w
 );
 ```
 
-A query can tell if it is satisfied by another query. For e,g :
+All available fields are listed below:
+
+| Field     |
+|-----------|
+| Id        |
+| ValueType |
+| OwnerPk   |
+| UserType  |
+
+*Note: fields usage in string initialization is snake case!*
+
+A query can tell if it is satisfied by another query. For e.g.:
 
 ```cpp
 Query q1;
-q.setValueId(5); // the whole value with id=5 will be sent
+q1.where.id(5); // the whole value with id=5 will be sent
 
-Query q2;
-q.setValueType(10);
-q.setUserType("foo_type"); // q2 the same as
-                           // Query q("SELECT * WHERE value_type=10,user_type=foo_type");
+Query q2 {{"SELECT value_type"}};
+// q2 the same as Query q("SELECT * WHERE value_type=10,user_type=foo_type");
+q2.where.valueType(10).userType("foo_type");
 
 Query q3("SELECT id WHERE id=5"); // only the id=5 will be sent
 
