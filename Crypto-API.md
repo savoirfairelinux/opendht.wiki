@@ -63,7 +63,7 @@ assert(public_key.checkSignature(data, signature));
 // encrypt data
 std::vector<uint8_t> encrypted = public_key.encrypt(data);
 std::vector<uint8_t> decrypted = key.decrypt(encrypted);
-assert(encrypted == decrypted);
+assert(data == decrypted);
 ```
 
 ## `dht::crypto::Certificate`
