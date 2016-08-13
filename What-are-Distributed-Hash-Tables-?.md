@@ -8,7 +8,7 @@ The Kademlia DHT algorithm allows to contact only `O(log(N))` nodes for a get op
 
 ### Underlying principle
 
-Every node in the network is identified by a randomly chosen ID (of 160 bits for OpenDHT). Every value stored on the network is identified by a randomly distributed ID of the same size.
+Every node in the network is identified by a randomly chosen ID (of 160 bits for OpenDHT). Every value stored on the network is identified by a randomly distributed key of the same size.
 
 Kademlia DHTs define [XOR](https://en.wikipedia.org/wiki/Exclusive_or#Bitwise_operation) as the distance operator between keys and node IDs. That means the arbitrary defined "distance" `d` between a node with ID `Na` and a value with key `Kb` can be computed as `d = Na XOR Kb`.
 
