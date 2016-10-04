@@ -7,8 +7,8 @@ Build is currently tested on various GNU/Linux (including Ubuntu) and OS X.
 
 ## Install dependencies
 OpenDHT dependencies are:
-* msgpack-c 1.0+, used for data serialization.
-* GnuTLS 3.1+, used for cryptographic operations.
+* msgpack-c 1.3+, used for data serialization.
+* GnuTLS 3.3+, used for cryptographic operations.
 * Nettle 2.4+, a GnuTLS dependency for crypto.
 * Readline, an optional dependency for the DHT tools.
 * Cython, an optional dependency for the Python bindings.
