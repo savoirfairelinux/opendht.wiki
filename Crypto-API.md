@@ -22,6 +22,7 @@ PublicKey PrivateKey::getPublicKey() const;
 
 A private key can sign data:
 ```c++
+/** Returns the signature of 'data'. */
 std::vector<uint8_t> PrivateKey::sign(const std::vector<uint8_t>& data) const;
 ```
 
