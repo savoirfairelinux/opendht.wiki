@@ -55,7 +55,7 @@ struct Value
     // Public key of the signer (if signed).
     crypto::PublicKey owner;
 
-    // Public key ID of the recipient (if encrypted).
+    // Public key ID of the recipient (if decrypted).
     InfoHash recipient;
 
     // OpenDHT data type.
