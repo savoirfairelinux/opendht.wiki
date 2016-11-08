@@ -19,7 +19,7 @@ dht::Value the_dht_value {(const uint8_t*)the_data.data(), the_data.size()};
 
 [MessagePack](https://msgpack.org) is an efficient binary serialization format, used by OpenDHT internally for serialization as well as an API facility to serialize structured user data. OpenDHT uses [msgpack-c](https://github.com/msgpack/msgpack-c), a simple, header-only C++11 implementation of MessagePack.
 
-See [this page](https://github.com/msgpack/msgpack-c/blob/master/QUICKSTART-CPP.md) for an introduction about how to serialise data with msgpack-c.
+See [this page](https://github.com/msgpack/msgpack-c/blob/master/QUICKSTART-CPP.md) for an introduction about how to serialize data with msgpack-c.
 
 Any data structure implementing msgpack-c serialization methods can be used directly to build a `dht::Value` object. For instance:
 
