@@ -21,7 +21,7 @@ OpenDHT uses the `dht` C++ namespace and is composed by a few major classes :
 * **Value** represents a value potentially stored on the DHT. `dht::Value` is the result type of get operations and the argument type of put operations. A `dht::Value` can be easily built from any binary object, for instance using the constructor `dht::Value::Value(const std::vector<uint8_t>&)` or C-style with `dht::Value::Value(const uint8_t* ptr, size_t len)`.
 * **ValueType** defines how data is stored on the DHT : preservation time, storage and edition constraints etc. Every stored `Value` have an associated value type. Note that `ValueType` usually have no impact on data serialization.
 * **Value::Filter** is a class inheriting from `std::function<bool(Value&)>`. It lets you define whether a value should be returned to the user. It also defines some useful methods like `chain(Value::Filter&&)` and `chainOr(Value::Filter&&)`.
-* **Query** much like the filters, the `Query` lets you filter values, but also fields in each value. It pretty much defines an *SQL* `SELECT, WHERE` statements. In fact, one of it's constructors literally takes an SQL-ish fromatted string as parameter. Fields on which `SELECT` and `WHERE` operations are permitted are listed in `Value::Fields`. This is a subset of the fields a `Value` contains. *The most meaningful distinction between the query and the filter is that the query is going to be executed on the remote giving you a better control over the traffic triggered by your usage of the library.*
+* **Query** much like the filters, the `Query` lets you filter values, but also fields in each value. It pretty much defines an *SQL* `SELECT, WHERE` statements. In fact, one of it's constructors literally takes an SQL-ish fromatted string as parameter. Fields on which `SELECT` and `WHERE` operations are permitted are listed in `Value::Fields`. This is a subset of the fields a `Value` contains. *The most meaningful distinction between the query and the filter is that the query is going to be executed by the remote nodes, giving you a better control over the traffic triggered by your usage of the library.*
 * **Dht** is the class implementing the actual distributed hash table and providing basic operations. It requires an already-open UDP socket to send packets. When used alone, the `Dht::periodic` method must be called regularly and when a packet is received.
 * **SecureDht** is a child class of `dht::Dht` that exposes its APIs and will transparently check signed values (for _get_ and _listen_ operations), decrypt encrypted values (that we can decrypt), and provide additional methods to publish signed or encrypted values.
 * **DhtRunner** provides a thread-safe interface to SecureDht and manages UDP sockets. DhtRunner is what most applications implementing OpenDHT should use: the instance can be safely shared to be used independently by various components or threads, with networking managed transparently. DhtRunner can launch a dedicated thread or be integrated in the program main loop.
@@ -77,7 +77,7 @@ node.get(
 * **Query**
 
 ```c++
-void Dht::get(const InfoHash& key, GetCallback cb, DoneCallback donecb={}, Value::Filter f = {}, Query q = {});
+void Dht::query(const InfoHash& key, QueryCallback cb, DoneCallback done_cb = {}, Query&& q = {});
 ```
 
 The query function behaves mostly like the Get except for its first callback argument and the the `Query` argument. The main reason for this existance of this function is to use the "SELECT" feature hidden behind the queries (see section on *Filters and queries*).
