@@ -76,7 +76,7 @@ git clone https://github.com/savoirfairelinux/opendht.git
 cd opendht
 mkdir build && cd build
 cmake -DOPENDHT_PYTHON=ON -DCMAKE_INSTALL_PREFIX=/usr ..
-make -j
+make -j4
 sudo make install
 ```
 Python bindings can be disabled by running `cmake` with `-DOPENDHT_PYTHON=OFF` instead of `-DOPENDHT_PYTHON=ON`.
