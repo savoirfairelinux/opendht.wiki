@@ -41,7 +41,7 @@ wget https://github.com/msgpack/msgpack-c/releases/download/cpp-2.0.0/msgpack-2.
 tar -xzf msgpack-2.0.0.tar.gz
 cd msgpack-2.0.0 && mkdir build && cd build
 cmake -DMSGPACK_CXX11=ON -DMSGPACK_BUILD_EXAMPLES=OFF -DCMAKE_INSTALL_PREFIX=/usr ..
-make -j
+make -j4
 sudo make install
 ```
 
