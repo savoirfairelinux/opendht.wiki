@@ -27,19 +27,19 @@ Build were tested on:
 * Raspbian (Raspberry Pi - ARM)
 
 ```sh
-# Install GnuTLS 3, Readline and Nettle, Ubuntu 14.10+
-sudo apt-get install libncurses5-dev libreadline-dev nettle-dev libgnutls-dev
-# Install GnuTLS 3, Readline and Nettle, Ubuntu 14.04
-# sudo apt-get install libncurses5-dev libreadline-dev nettle-dev libgnutls28-dev
+# Install GnuTLS 3, Readline and Nettle, Ubuntu 14.04, 16.10+
+sudo apt-get install libncurses5-dev libreadline-dev nettle-dev libgnutls28-dev
+# Install GnuTLS 3, Readline and Nettle, Ubuntu 14.10-16.04
+# sudo apt-get install libncurses5-dev libreadline-dev nettle-dev libgnutls-dev
 
 # Install python binding dependencies
 sudo apt-get install cython3 python3-dev python3-setuptools
 
-# Build and install msgpack-c 1.3
+# Build and install msgpack-c 2.0
 sudo apt-get install build-essential cmake
-wget https://github.com/msgpack/msgpack-c/releases/download/cpp-1.3.0/msgpack-1.3.0.tar.gz
-tar -xzf msgpack-1.3.0.tar.gz
-cd msgpack-1.3.0 && mkdir build && cd build
+wget https://github.com/msgpack/msgpack-c/releases/download/cpp-2.0.0/msgpack-2.0.0.tar.gz
+tar -xzf msgpack-2.0.0.tar.gz
+cd msgpack-2.0.0 && mkdir build && cd build
 cmake -DMSGPACK_CXX11=ON -DMSGPACK_BUILD_EXAMPLES=OFF -DCMAKE_INSTALL_PREFIX=/usr ..
 make -j
 sudo make install
