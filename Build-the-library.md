@@ -1,6 +1,6 @@
 ### Install build tools
 Build requirements are:
-* GCC 4.8+ or Clang/LLVM
+* GCC 4.9+ or Clang/LLVM
 * Autotools or CMake
 
 Build is currently tested on various GNU/Linux (including Ubuntu) and OS X.
