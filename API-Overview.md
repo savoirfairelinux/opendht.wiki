@@ -139,6 +139,28 @@ auto token = node.listen(key,
 node.cancelListen(key, token);
 ```
 
+Listen with type template for automatic deserialization:
+```c++
+struct Cloud {
+    uint32_t altitude;
+    double width, height;
+    bool rainbow;
+    MSGPACK_DEFINE_MAP(altitude, width, height, rainbow);
+}
+std::vector<Cloud> found_clouds;
+
+auto key = dht::InfoHash::get("some_key");
+auto token = node.listen<Cloud>(key,
+    [](Cloud&& value) {
+        // warning: called from another thread
+        found_clouds.emplace_back(std::move(value));
+    }
+);
+
+// later
+node.cancelListen(key, token);
+```
+
 ### Filters and queries
 
 #### Filters
