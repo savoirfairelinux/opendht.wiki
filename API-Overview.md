@@ -150,8 +150,7 @@ struct Cloud {
 std::vector<Cloud> found_clouds;
 
 auto key = dht::InfoHash::get("some_key");
-auto token = node.listen<Cloud>(key,
-    [](Cloud&& value) {
+auto token = node.listen<Cloud>(key, [](Cloud&& value) {
         // warning: called from another thread
         found_clouds.emplace_back(std::move(value));
     }
