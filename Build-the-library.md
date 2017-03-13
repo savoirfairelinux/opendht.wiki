@@ -33,6 +33,9 @@ sudo apt-get install libncurses5-dev libreadline-dev nettle-dev libgnutls28-dev
 # Install GnuTLS 3, Readline and Nettle, Ubuntu 14.10-16.04
 # sudo apt-get install libncurses5-dev libreadline-dev nettle-dev libgnutls-dev
 
+# Install Argon2 (Ubuntu 17.04+)
+sudo apt install libargon2-0-dev
+
 # Install python binding dependencies
 sudo apt-get install cython3 python3-dev python3-setuptools
 
