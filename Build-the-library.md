@@ -50,7 +50,7 @@ sudo make install
 ```
 
 ### Fedora
-Msgpack-c is currently available since **Fedora 23**.
+Msgpack-c 1.3+ is available since **Fedora 23**.
 For previous Fedora versions, refer to the above instructions for Debian to install msgpack-c.
 
 ```sh
