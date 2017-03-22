@@ -50,12 +50,10 @@ sudo make install
 ```
 
 ### Fedora
-Msgpack-c 1.3 is currently available since **Fedora 23** in the updates-testing repo only.
+Msgpack-c is currently available since **Fedora 23**.
 For previous Fedora versions, refer to the above instructions for Debian to install msgpack-c.
 
 ```sh
-# Enable the testing repo
-sudo dnf config-manager --set-enabled updates-testing
 # Install GnuTLS, Readline and msgpack-c
 sudo dnf install readline-devel gnutls-devel msgpack-devel
 # Install python binding dependencies
