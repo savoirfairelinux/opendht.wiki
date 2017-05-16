@@ -21,10 +21,10 @@ Show a command list with usage.
 Bootstrap/ping a DHT node. Similar to providing `-b host:port` as a command line parameter.
 
 ### `g {key}`
-Get values for `{key}`, a 40 hexadecimal characters string.
+Get values for `{key}` (the key is a 40 hexadecimal characters string).
 
 ### `l {key}`
-Listen for value changes at `{key}`, a 40 hexadecimal characters string.
+Listen for value changes at `{key}` (the key is a 40 hexadecimal characters string).
 
 ### `p {key} {string_value}`
 Put the text value `{string_value}` at `{key}`.
