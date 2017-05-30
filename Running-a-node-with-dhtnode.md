@@ -1,6 +1,22 @@
 dhtnode is a command-line utility included with OpenDHT to run, control and monitor an OpenDHT node.
 
-## Running dhtnode
+## Using the provided systemd service (Linux)
+
+OpenDHT includes a systemd service for dhtnode starting from version 1.3.4.
+To use it, build OpenDHT using CMake with the argument `-DOPENDHT_SYSTEMD=On`.
+
+See [[Build the library|Build-the-library]] for details about how to build OpenDHT.
+
+Once installed, start the dhtnode service using:
+```
+systemctl start dhtnode
+```
+Or enable dhtnode to run automatically on startup using:
+```
+systemctl enable dhtnode
+```
+
+## Running dhtnode directly
 
 `dhtnode [-p local_port] [-b bootstrap_host:port] [-i] [-v]`
 * `-b` allows to specify a bootstrap node address.
