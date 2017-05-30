@@ -1,6 +1,6 @@
 dhtnode is a command-line utility included with OpenDHT to run, control and monitor an OpenDHT node.
 
-## Using the provided systemd service (Linux)
+## Using the provided systemd service (systemd based GNU/Linux)
 
 OpenDHT includes a systemd service for dhtnode starting from version 1.3.4.
 To use it, build OpenDHT using CMake with the argument `-DOPENDHT_SYSTEMD=On`.
