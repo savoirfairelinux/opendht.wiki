@@ -4,7 +4,7 @@ dhtnode is a command-line utility included with OpenDHT to run, control and moni
 
 `dhtnode [-p local_port] [-b bootstrap_host:port] [-i] [-v]`
 * `-b` allows to specify a bootstrap node address.
-* `-p` allows to specify the local UDP port to bind (optional). The default OpenDHT port is 4222.
+* `-p` allows to specify the local UDP port to bind (optional). If not set, will use any available port. Note that the default OpenDHT port (to ideally use for public nodes) is 4222.
 * `-i` will generate a DHT "identity" with the node (RSA key pair, and certificate published on the DHT). Required to perform cryptographic operations (encrypt/sign values).
 * `-v` will enable debug logs for OpenDHT to standard output.
 
