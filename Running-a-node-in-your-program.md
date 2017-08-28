@@ -49,3 +49,35 @@ struct NodeExport {
     socklen_t sslen;
 };
 ```
+
+Since OpenDHT 1.3.7, `Dht::NodeExport` is msgpack-serializable so that the result of `exportNodes()`
+can be easily serialized/unserialized as in this example:
+```c++
+dht::DhtRunner node;
+
+// Export nodes to binary file
+std::ofstream myfile("dhtNodeExport.bin", std::ios::binary);
+msgpack::pack(myfile, node.exportNodes());
+
+// Import nodes from binary file
+msgpack::unpacker pac;
+{
+    // Read whole file
+    std::ifstream myfile("dhtNodeExport.bin", std::ios::binary|std::ios::ate);
+    auto size = myfile.tellg();
+    myfile.seekg (0, std::ios::beg);
+    pac.reserve_buffer(size);
+    myfile.read (pac.buffer(), size);
+    pac.buffer_consumed(size);
+}
+// Import nodes
+msgpack::object_handle oh;
+while (pac.next(oh)) {
+    auto imported_nodes = oh.get().as<std::vector<dht::NodeExport>>();
+    std::cout << "Importing : " << imported_nodes.size() << " nodes" << std::endl;
+    node.bootstrap(imported_nodes);
+}
+
+```
+
+
