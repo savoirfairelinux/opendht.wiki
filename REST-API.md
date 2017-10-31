@@ -6,7 +6,7 @@ Following ressources are exposed through HTTP REST:
 Represents the DHT node itself.
 
 ### GET
-Will retreive basic node information within the following JSON structure:
+Will retreive basic node information with the following JSON structure:
 ```json
 {
     "id":"node_id"
