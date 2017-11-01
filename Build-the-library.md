@@ -14,6 +14,10 @@ OpenDHT dependencies are:
 * Readline, an optional dependency for the DHT tools.
 * Cython, an optional dependency for the Python bindings.
 
+### Optional dependencies
+* restbed 4.0+, used for the REST API.
+* jsoncpp 1.7.4-3+, used for the REST API.
+
 Follow these instructions to install OpenDHT dependencies depending on your system:
 
 ### Debian/Ubuntu
@@ -32,6 +36,8 @@ Build were tested on:
 sudo apt-get install libncurses5-dev libreadline-dev nettle-dev libgnutls28-dev
 # Install GnuTLS 3, Readline and Nettle, Ubuntu 14.10-16.04
 # sudo apt-get install libncurses5-dev libreadline-dev nettle-dev libgnutls-dev
+# Install optional dependencies
+# sudo apt-get install librestbed-dev libjsoncpp-dev
 
 # Install Argon2, msgpack-c (Ubuntu 17.04+)
 sudo apt install libargon2-0-dev libmsgpack-dev
@@ -86,6 +92,8 @@ Python bindings can be disabled by running `cmake` with `-DOPENDHT_PYTHON=OFF` i
 DHT Tools can be disabled by running `cmake` with `-DOPENDHT_BUILD_TOOLS=OFF`.
 
 The `/usr` install prefix is optional, it helps to build projects with OpenDHT without having to add `/usr/local/lib` in `LD_LIBRARY_PATH`.
+
+The proxy server can be activated with `-DOPENDHT_PROXY_SERVER=ON`. The full API (with `SIGN`and `ENCRYPT` endpoints can be activated with `-DOPENDHT_PROXY_SERVER_OPTIONAL=ON`
 
 ### Using Autotools
 
