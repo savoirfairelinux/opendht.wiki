@@ -93,7 +93,7 @@ DHT Tools can be disabled by running `cmake` with `-DOPENDHT_BUILD_TOOLS=OFF`.
 
 The `/usr` install prefix is optional, it helps to build projects with OpenDHT without having to add `/usr/local/lib` in `LD_LIBRARY_PATH`.
 
-The proxy server can be activated with `-DOPENDHT_PROXY_SERVER=ON`. The full API (with `SIGN`and `ENCRYPT` endpoints can be activated with `-DOPENDHT_PROXY_SERVER_OPTIONAL=ON`
+The proxy server can be activated with `-DOPENDHT_PROXY_SERVER=ON`. The full API (with `SIGN`and `ENCRYPT` endpoints) can be activated with `-DOPENDHT_PROXY_SERVER_OPTIONAL=ON`
 
 ### Using Autotools
 
@@ -110,6 +110,8 @@ sudo make install
 Python bindings can be disabled by running `./configure` with the `--disable-python` argument.
 
 DHT Tools can be disabled by running `./configure` with the `--disable-tools` argument.
+
+The proxy server can be activated by running `./configure` with the `--enable-proxy-server` argument. The full API (with `SIGN`and `ENCRYPT` endpoints) can be activated with `--enable-proxy-server-optionals`
 
 ### Installing in diffrent root
 
