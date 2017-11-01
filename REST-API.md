@@ -1,6 +1,6 @@
-OpenDHT offers an HTTP REST API allowing to use an OpenDHT node as a proxy to the distributed network.
+OpenDHT offers an optional HTTP REST API allowing to use an OpenDHT node as a proxy to the distributed network.
 
-Following ressources are exposed through HTTP REST:
+Following resources are exposed through HTTP REST:
 
 ## `/`
 Represents the DHT node itself.
@@ -22,7 +22,7 @@ Represents the key `{infohash}` in the distributed map.
 ### GET
 Will perform a `get` operation on the given key on the distributed map and return a list of JSON serialized values. Because we want the ability to have a callback when a Value is get, we send values one by one.
 
-For example, if someone put 2 Values for hash 2346ad27d7568ba9896f1b7da6b5991251debdf2, `curl http://ipProxy:portProxy/2346ad27d7568ba9896f1b7da6b5991251debdf2` will give something like:
+For example, if someone put 2 Values for hash `2346ad27d7568ba9896f1b7da6b5991251debdf2`, `curl http://ipProxy:portProxy/2346ad27d7568ba9896f1b7da6b5991251debdf2` will give something like:
 ```json
 {"data":"base64 of the data 1","id":"id 1","owner":"certificate","seq":0,"sig":"base64 of sig","type":3}
 HTTP/1.1 200 OK
@@ -38,13 +38,13 @@ Content-Type: application/json
 ### POST
 Will perform a `put` operation on the given key on the distributed map.
 
-For example, if you want to put a Value for hash 2346ad27d7568ba9896f1b7da6b5991251debdf2, `curl -X POST -d "@DATA" http://ipProxy:portProxy/2346ad27d7568ba9896f1b7da6b5991251debdf2` with `@DATA` a JSON serialized Value.
+For example, if you want to put a Value for hash `2346ad27d7568ba9896f1b7da6b5991251debdf2`, `curl -X POST -d "@DATA" http://ipProxy:portProxy/2346ad27d7568ba9896f1b7da6b5991251debdf2` with `@DATA` a JSON serialized Value.
 
 ### LISTEN
 Will perform a `listen` operation on the given key on the distributed map.
 Because we want the ability to have a callback when a Value is get, we send values one by one.
 
-For example, if someone put Values for hash 2346ad27d7568ba9896f1b7da6b5991251debdf2, `curl -X LISTEN http://ipProxy:portProxy/2346ad27d7568ba9896f1b7da6b5991251debdf2` will give something like:
+For example, if someone put Values for hash `2346ad27d7568ba9896f1b7da6b5991251debdf2`, `curl -X LISTEN http://ipProxy:portProxy/2346ad27d7568ba9896f1b7da6b5991251debdf2` will give something like:
 ```json
 {"data":"base64 of the data 1","id":"id 1","owner":"certificate","seq":0,"sig":"base64 of sig","type":3}
 HTTP/1.1 200 OK
