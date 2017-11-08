@@ -10,8 +10,16 @@ Will retreive basic node information with the following JSON structure:
 ```json
 {
   "id":"public key id",
-  "ipv4":"ipv4_informations",
-  "ipv6":"ipv6_informations",
+  "ipv4":{
+    "good":12,
+    "dubious":6,
+    ...
+  },
+  "ipv6":{
+    "good":12,
+    "dubious":6,
+    ...
+  },
   "node_id":"node_id"
 }
 ```
@@ -25,14 +33,7 @@ Will perform a `get` operation on the given key on the distributed map and retur
 For example, if someone put 2 Values for hash `2346ad27d7568ba9896f1b7da6b5991251debdf2`, `curl http://ipProxy:portProxy/2346ad27d7568ba9896f1b7da6b5991251debdf2` will give something like:
 ```json
 {"data":"base64 of the data 1","id":"id 1","owner":"certificate","seq":0,"sig":"base64 of sig","type":3}
-HTTP/1.1 200 OK
-Content-Type: application/json
-
 {"data":"base64 of the data 2","id":"id 2","owner":"certificate","seq":0,"sig":"base64 of sig","type":3}
-HTTP/1.1 200 OK
-Content-Type: application/json
-
-{"ok": 1}
 ```
 
 ### POST
@@ -47,13 +48,7 @@ Because we want the ability to have a callback when a Value is get, we send valu
 For example, if someone put Values for hash `2346ad27d7568ba9896f1b7da6b5991251debdf2`, `curl -X LISTEN http://ipProxy:portProxy/2346ad27d7568ba9896f1b7da6b5991251debdf2` will give something like:
 ```json
 {"data":"base64 of the data 1","id":"id 1","owner":"certificate","seq":0,"sig":"base64 of sig","type":3}
-HTTP/1.1 200 OK
-Content-Type: application/json
-
 {"data":"base64 of the data 2","id":"id 2","owner":"certificate","seq":0,"sig":"base64 of sig","type":3}
-HTTP/1.1 200 OK
-Content-Type: application/json
-
 (...)
 ```
 
@@ -78,4 +73,4 @@ when an error occurs, the request to the API should give a JSON like:
 ```JSON
 {"err": "the detail"}
 ```
-with a 404 code or 400 (if the data given is malformed).
+with a code 503 if the proxy is not connected to a DHT, 400 if the data given is malformed, 502 if an error occurs (when putting a value for example).
