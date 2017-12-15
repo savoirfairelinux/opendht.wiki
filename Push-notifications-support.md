@@ -105,4 +105,5 @@ void pushNotificationReceived(const Json::Value& notification) const; // with js
 
 This will inject the notification in `DhtProxyClient`. For a wake up notification, the proxy client will perform a get on the hash to retrieves values from the DHT and if it's a timeout notification, it will check if the listener should be restarted or not.
 
-# Mitigations
+# Summary
+![](https://user-images.githubusercontent.com/1888628/34050442-86f8d244-e180-11e7-92ef-6a566f694ed6.png)
