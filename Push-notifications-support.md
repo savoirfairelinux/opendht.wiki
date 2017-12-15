@@ -46,7 +46,8 @@ The first thing to do is to ask a distant node to listen the DHT for a device. F
 
 ```
 Method: SUBSCRIBE  "/{InfoHash: .*}"
-Body: {"key": "device_key", (optional)"callback_id":y, (optional)"isAndroid":false (default true)}"
+Body: {"key": "device_key", (optional)"callback_id":y,
+(optional)"isAndroid":false (default true)}"
 Return: {"token": x}" where x if a token to save
 ```
 
@@ -62,5 +63,24 @@ Return: nothing
 and the distant node will send a push notifications to inform the device the listen is finished.
 
 ### DhtProxyServer side
+
+The proxy server will listen on the DHT during six hours. Two types of push notifications can be generated:
+
+1. The timeout push notifications to inform a device that the listen has finished:
+```json
+{
+    "token":"the token",
+    "callback_id":"optionnal",
+    "timeout":"the hash"
+}
+```
+2. A wake up notification, to inform the device that it can retrieves new values (via a GET on the DHT):
+```json
+{
+    "token":"the token",
+    "callback_id":"optionnal"
+}
+```
+The notification doesn't contains any values or hash
 
 # Mitigations
