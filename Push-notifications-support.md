@@ -95,7 +95,7 @@ Because the push gateway is strongly related to an application (because of the c
 
 When a push notification is received, the application must reinject the notification in OpenDHT. The method provided by the library is:
 
-```
+```cpp
 /**
  * Insert a push notification to process for OpenDHT
  */
