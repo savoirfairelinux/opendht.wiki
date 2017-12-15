@@ -29,6 +29,38 @@ A dhtnode can forward values to a device via push notifications. The gateway sen
            Android or iOs device
 ```
 
-# Push notifications Step by step
+# How it works
+
+## Applications certificates and tokens.
+
+To add the ability to handle push notifications both for iOs or Android, an application should have two things:
+
+1. A private certificate for the application to have the ability to push notifications for this app. This certificate is stored with the Push Gateway.
+2. A client token for each device, stored by the client device.
+
+## Push notifications Step by step
+
+### Ask a distant node to listen a hash
+
+The first thing to do is to ask a distant node to listen the DHT for a device. For this, the DhtProxyServer have the `SUBSCRIBE` endpoint:
+
+```
+Method: SUBSCRIBE  "/{InfoHash: .*}"
+Body: {"key": "device_key", (optional)"callback_id":y, (optional)"isAndroid":false (default true)}"
+Return: {"token": x}" where x if a token to save
+```
+
+where the client pass the device_key (the token previously generated for the device), if the device is an android device and a callback_id used to have the ability to have multiple listen for the same hash. The distant node will listen for this hash during six hours, after this the listen will stop (timeout) and the client should refresh this listen operations. To stop listening before the timeout, the client can call the `UNSUBSCRIBE` endpoint.
+
+```
+Method: UNSUBSCRIBE "/{InfoHash: .*}"
+Body: {"key": "device_key", "token": x, (optional)"callback_id":y"
+where x if the token to cancel
+Return: nothing
+```
+
+and the distant node will send a push notifications to inform the device the listen is finished.
+
+### DhtProxyServer side
 
 # Mitigations
