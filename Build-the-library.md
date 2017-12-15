@@ -93,7 +93,7 @@ DHT Tools can be disabled by running `cmake` with `-DOPENDHT_BUILD_TOOLS=OFF`.
 
 The `/usr` install prefix is optional, it helps to build projects with OpenDHT without having to add `/usr/local/lib` in `LD_LIBRARY_PATH`.
 
-The proxy server can be activated with `-DOPENDHT_PROXY_SERVER=ON`. The full API (with `SIGN`and `ENCRYPT` endpoints) can be activated with `-DOPENDHT_PROXY_SERVER_IDENTITY=ON`
+The proxy server can be activated with `-DOPENDHT_PROXY_SERVER=ON`. The full API (with `SIGN`and `ENCRYPT` endpoints) can be activated with `-DOPENDHT_PROXY_SERVER_IDENTITY=ON`. The proxy client can be activated with `-DOPENDHT_PROXY_CLIENT=ON` and the push notifications support with `-DOPENDHT_PUSH_NOTIFICATIONS=ON`.
 
 ### Using Autotools
 
@@ -111,9 +111,10 @@ Python bindings can be disabled by running `./configure` with the `--disable-pyt
 
 DHT Tools can be disabled by running `./configure` with the `--disable-tools` argument.
 
-The proxy server can be activated by running `./configure` with the `--enable-proxy-server` argument. The full API (with `SIGN`and `ENCRYPT` endpoints) can be activated with `--enable-proxy-server-optionals`
+The proxy server can be activated by running `./configure` with the `--enable-proxy-server` argument. The full API (with `SIGN`and `ENCRYPT` endpoints) can be activated with `--enable-proxy-server-optionals`.
+The proxy client can be activated by adding `--enable-proxy-client` and push notifications supports with `--enable-push-notifications`.
 
-### Installing in diffrent root
+### Installing in different root
 
 Using either build method shown above, you can safely install OpenDHT in a diffrent root directory in the standard way like so:
 ```sh
