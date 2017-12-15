@@ -81,6 +81,28 @@ The proxy server will listen on the DHT during six hours. Two types of push noti
     "callback_id":"optionnal"
 }
 ```
-The notification doesn't contains any values or hash
+The notification doesn't contains any value for two reasons. First, the notification must pass through Google or Apple (FCM/APN) and the size of a notification is limited to 2kb versus 64kb for values in OpenDHT.
+
+The proxy server send notifications to a push gateway. Here, we are currently using [GoRush](https://github.com/appleboy/gorush). Then the client will receives the push notification. If it's a wake up notification, it will do a `get` on the proxy to retrieves values and decrypt it. If it's a timeout value it will redo a subscribe if needed, else the notification will be ignored.
+
+### Push gateway
+
+For now, the DhtProxyServer uses a gorush push gateway which stores certificates for linked applications. the documentation is [here](https://github.com/appleboy/gorush/blob/master/README.md)
+
+Because the push gateway is strongly related to an application (because of the certificate), you only can send push notifications to an application with the related gateway. If you want to use your own gateway with an application, you should recompile the application with your own certificate. You can use any proxy node with any gateway but not any gateway with any application. And all applications will use FCM or APN.
+
+### Client side when receiving
+
+When a push notification is received, the application must reinject the notification in OpenDHT. The method provided by the library is:
+
+```
+/**
+ * Insert a push notification to process for OpenDHT
+ */
+void pushNotificationReceived(const std::string& notification) const;
+void pushNotificationReceived(const Json::Value& notification) const; // with jsoncpp
+```
+
+This will inject the notification in `DhtProxyClient`. For a wake up notification, the proxy client will perform a get on the hash to retrieves values from the DHT and if it's a timeout notification, it will check if the listener should be restarted or not.
 
 # Mitigations
