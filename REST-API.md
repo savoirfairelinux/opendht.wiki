@@ -36,6 +36,8 @@ For example, if someone put 2 Values for hash `2346ad27d7568ba9896f1b7da6b599125
 {"data":"base64 of the data 2","id":"id 2","owner":"certificate","seq":0,"sig":"base64 of sig","type":3}
 ```
 
+Note: if the value is encrypted, `data` will be replaced by `cypher`.
+
 ### POST
 Will perform a `put` operation on the given key on the distributed map.
 
@@ -52,7 +54,7 @@ For example, if someone put Values for hash `2346ad27d7568ba9896f1b7da6b5991251d
 (...)
 ```
 
-### Optional endpoints
+### IDENTITY
 
 The proxy can have the ability to sign or encrypt values. If this ability is activated, it will result in two endpoints:
 
@@ -61,6 +63,14 @@ Will perform a `putSigned` operation on the given JSON serialized value.
 
 #### ENCRYPT
 Will perform a `putSigned` operation on the given JSON serialized value.
+
+### PUSH NOTIFICATIONS
+
+#### SUBSCRIBE
+Will perform a listen during six hours without the need to maintain the connection. Send push notifications through the gateway. See the page on push notifications to get the description of this endpoint.
+
+#### UNSUBSCRIBE
+Will cancel a listen previously done.
 
 ## `/{infohash}/{value_id}`
 Represents a specific value on the distributed map.
