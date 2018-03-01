@@ -3,7 +3,7 @@ Build tools requirements are:
 * GCC 5.2+ or Clang/LLVM
 * Autotools or CMake
 
-Build is currently tested on various GNU/Linux (including Ubuntu) and OS X.
+Build is currently tested on various GNU/Linux (including Ubuntu) and macOS.
 
 ## Build dependencies
 OpenDHT dependencies are:
@@ -62,8 +62,8 @@ sudo dnf install readline-devel gnutls-devel msgpack-devel
 sudo dnf install python3-Cython python3-devel redhat-rpm-config
 ```
 
-### OS X
-Using CMake and a recent Clang/LLVM version is recommended on OS X.
+### macOS
+Using a recent Clang/LLVM version is recommended on OS X.
 
 ```sh
 brew install gnutls msgpack
