@@ -1,6 +1,6 @@
 ### Install build tools
 Build tools requirements are:
-* GCC 4.9+ or Clang/LLVM
+* GCC 5.2+ or Clang/LLVM
 * Autotools or CMake
 
 Build is currently tested on various GNU/Linux (including Ubuntu) and OS X.
@@ -23,18 +23,14 @@ Follow these instructions to install OpenDHT dependencies depending on your syst
 ### Debian/Ubuntu
 Msgpack-c is not packaged in Debian and Ubuntu (until 17.04) so it has to be built separately.
 
-Note that in Ubuntu 14.04 and 16.10+, the GnutTLS 3 package name is libgnutls28.
-
 Build were tested on:
-* Ubuntu 14.04 LTS
-* Kali2
-* Elementary Os Freya
+* Ubuntu 16.04 LTS
 * Raspbian (Raspberry Pi - ARM)
 
 ```sh
-# Install GnuTLS 3, Readline and Nettle, Ubuntu 14.04, 16.10+
+# Install GnuTLS 3, Readline and Nettle, Ubuntu 16.10+
 sudo apt-get install libncurses5-dev libreadline-dev nettle-dev libgnutls28-dev
-# Install GnuTLS 3, Readline and Nettle, Ubuntu 14.10-16.04
+# Install GnuTLS 3, Readline and Nettle, Ubuntu 16.04
 # sudo apt-get install libncurses5-dev libreadline-dev nettle-dev libgnutls-dev
 # Install optional dependencies
 # sudo apt-get install librestbed-dev libjsoncpp-dev
@@ -45,7 +41,7 @@ sudo apt install libargon2-0-dev libmsgpack-dev
 # Install python binding dependencies
 sudo apt-get install cython3 python3-dev python3-setuptools
 
-# Build and install msgpack-c (Ubuntu 14.04 - 16.10)
+# Build and install msgpack-c (Ubuntu 16.04 - 16.10)
 sudo apt-get install build-essential cmake
 wget https://github.com/msgpack/msgpack-c/releases/download/cpp-2.1.1/msgpack-2.1.1.tar.gz
 tar -xzf msgpack-2.1.1.tar.gz
