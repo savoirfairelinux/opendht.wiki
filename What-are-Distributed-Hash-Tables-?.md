@@ -18,4 +18,4 @@ Every node also stores some of the data. To find the nodes globally responsible 
 
 The same iterative process is used when a new node joins the network: the node performs the algorithm with its own node ID as the key to find neighbours. By doing so, contacted neighbours will then also be aware of the new node and its IP address through requests sent to them.
 
-This allows every node to read and write values on the distributed data store by sending messages to the same 8 nodes whose IDs are the closest to the target hash.
+This allows every node to read and write values on the distributed data store by sending messages to the same 8 nodes whose IDs are the closest to the target key.
