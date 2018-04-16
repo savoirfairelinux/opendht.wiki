@@ -56,7 +56,7 @@ Most apps implementing OpenDHT should use the class DhtRunner that will instanti
 void Dht::get(const InfoHash& key, GetCallback cb, DoneCallback donecb={}, Value::Filter f = {}, Query q = {});
 ```
 
-Get will initiate a search on the network to find values associated with the provided `key`. Results will be provided during the search through the second argument `cb`. The callback will be called multiple times with new values when they are found on the network or until the callback returns false. An optional "done callback" allows the application to be informed of operation completion (success or failure), after which no further callback is called and callbacks are destroyed (maybe releasing attached context). An optional `filter` allows to pre-filter values according to user-defined rules. Callbacks and filters are `std::function`s.
+Get will initiate a search on the network to find values associated with the provided `key`. Results will be provided during the search through the second argument `cb`. The callback will be called multiple times with new values when they are found on the network or until the callback returns false. An optional "done callback" allows the application to be informed of operation completion (success or failure), after which no further callback is called. An optional `filter` allows to pre-filter values according to user-defined rules.
 
 Example using Dht::get:
 ```c++
