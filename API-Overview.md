@@ -26,17 +26,23 @@ OpenDHT uses the `dht` C++ namespace and is composed by a few major classes :
 * **SecureDht** is a child class of `dht::Dht` that exposes its APIs and will transparently check signed values (for _get_ and _listen_ operations), decrypt encrypted values (that we can decrypt), and provide additional methods to publish signed or encrypted values.
 * **DhtRunner** provides a thread-safe interface to SecureDht and manages UDP sockets. DhtRunner is what most applications implementing OpenDHT should use: the instance can be safely shared to be used independently by various components or threads, with networking managed transparently. DhtRunner can launch a dedicated thread or be integrated in the program main loop.
 
-Get/listen operations take a callback argument of type **GetCallback**, defined as:
+### Callbacks
 
-`std::function<bool(const std::vector<std::shared_ptr<Value>>& values)>`
+Get/listen operations take a callback argument of type **GetCallback** or **GetCallbackSimple** (both can be used):
+```c++
+using GetCallback = std::function<bool(const std::vector<std::shared_ptr<dht::Value>>& values)>;
+using GetCallbackSimple = std::function<bool(const std::shared_ptr<dht::Value>& values)>;
+```
 
 Query operations take a callback argument of type **QueryCallback**, defined as:
-
-`std::function<bool(const std::vector<std::shared_ptr<FieldValueIndex>>& fields)>;`
+```c++
+using QueryCallback = std::function<bool(const std::vector<std::shared_ptr<dht::FieldValueIndex>>& fields)>;
+```
 
 Many operations also use an "operation completed" callback **DoneCallback**, defined as:
-
-`std::function<void(bool success)>`
+```c++
+using DoneCallback = std::function<void(bool success)>
+```
 
 ### dht::Dht
 This class provides the core API. Important methods are:
