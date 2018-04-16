@@ -31,6 +31,7 @@ OpenDHT uses the `dht` C++ namespace and is composed by a few major classes :
 Get/listen operations take a callback argument of type **GetCallback** or **GetCallbackSimple** (both can be used):
 ```c++
 using GetCallback = std::function<bool(const std::vector<std::shared_ptr<dht::Value>>& values)>;
+
 using GetCallbackSimple = std::function<bool(const std::shared_ptr<dht::Value>& values)>;
 ```
 
