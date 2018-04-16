@@ -56,7 +56,7 @@ Most apps implementing OpenDHT should use the class DhtRunner that will instanti
 void Dht::get(const InfoHash& key, GetCallback cb, DoneCallback donecb={}, Value::Filter f = {}, Query q = {});
 ```
 
-Get will initiate a search on the network to find values associated with the provided `key`. Results will be provided during the search through the second argument `cb`. The callback will be called multiple times with new values when they are found on the network or until the callback returns false. An optional "done callback" allows the application to be informed of operation completion (success or failure), after which no further callback is called. An optional `filter` allows to pre-filter values according to user-defined rules.
+Get initiates a search on the network for values associated with the provided `key`. Results will be provided during the search through the second argument `cb`. The callback will be called multiple times with new values when they are found on the network or until the callback returns false. An optional "done callback" allows the application to be informed of operation completion (success or failure), after which no further callback is called. An optional `filter` allows to pre-filter values according to user-defined rules.
 
 Example using Dht::get:
 ```c++
@@ -80,7 +80,7 @@ node.get(
 void Dht::query(const InfoHash& key, QueryCallback cb, DoneCallback done_cb = {}, Query&& q = {});
 ```
 
-The query function behaves mostly like the Get except for its first callback argument and the the `Query` argument. The main reason for this existance of this function is to use the "SELECT" feature hidden behind the queries (see section on *Filters and queries*).
+Query allows to retrieve values at. The main reason for this existance of this function is to use the "SELECT" feature hidden behind the queries (see section on *Filters and queries*).
 
 Example using Dht::query:
 ```c++
