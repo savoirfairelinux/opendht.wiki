@@ -63,7 +63,9 @@ Most apps implementing OpenDHT should use the class DhtRunner that will instanti
 void Dht::get(const InfoHash& key, GetCallback cb, DoneCallback donecb={}, Value::Filter f = {}, Query q = {});
 ```
 
-Get initiates a search on the network for values associated with the provided `key`. Results will be provided during the search through the second argument `cb`. The callback will be called multiple times with new values when they are found on the network or until the callback returns false. An optional "done callback" allows the application to be informed of operation completion (success or failure), after which no further callback is called. An optional `filter` allows to pre-filter values according to user-defined rules.
+`Get` initiates a search on the network for values associated with the provided `key`. Results will be provided during the search through the second argument `cb`. The callback will be called multiple times with new values when they are found on the network or until the callback returns false. An optional `DoneCallback` is called on operation completion (success or failure), after which no further callback is called.<br>
+`Filter`: optional predicate to pre-filter values before they are passed to the callback.<br>
+`Query`: optional query to filter values on remote nodes.
 
 Example using Dht::get:
 ```c++
@@ -87,7 +89,9 @@ node.get(
 void Dht::query(const InfoHash& key, QueryCallback cb, DoneCallback done_cb = {}, Query&& q = {});
 ```
 
-Query allows to retrieve values at. The main reason for this existance of this function is to use the "SELECT" feature hidden behind the queries (see section on *Filters and queries*).
+`Query` initiates a search on the network at the provided `key` for specific value fields. Results will be provided during the search through the second argument `cb`. The callback will be called multiple times with new values when they are found on the network or until the callback returns false. An optional `DoneCallback` is called on operation completion (success or failure), after which no further callback is called.<br>
+`Filter`: optional predicate to pre-filter values before they are passed to the callback.<br>
+`Query`: optional query to filter values on remote nodes.
 
 Example using Dht::query:
 ```c++
@@ -111,7 +115,14 @@ node.query(
 void Dht::put(const InfoHash& key, const std::shared_ptr<Value>& value, DoneCallback cb = {});
 ```
 
-Put will publish a value on the network. The put operation takes two mandatory arguments: the key/infohash and the value to store. An optional "done callback" allows the application to be informed when the put operation is complete (the value have been successfully announced, or an error happened).
+`Put` initiates publication of a value on the network at the provided `key`. See [Data serialization](https://github.com/savoirfairelinux/opendht/wiki/Data-serialization) for more information about how to build a `dht::Value` instance. An optional `DoneCallback` is called on operation completion (success or failure).<br>
+If the value ID is `dht::Value::INVALID_ID` (0) when `put` is called, the `Value::id` field is set during the operation to identify the value.<br>
+A value remains on the network for its lifetime (default 10 minutes).
+Call put with the same key and value to refresh the expiration deadline.
+Values can't be edited by default. Calling put for th
+If a value with the same value ID exists on the network 
+Clear (non-signed, non-encrypted) values can't be edited:
+The put operation takes two mandatory arguments: the key/infohash and the value to store. 
 Example using Dht::put:
 ```c++
 const char* my_data = "42 cats";
