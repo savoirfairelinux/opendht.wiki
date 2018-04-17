@@ -181,24 +181,21 @@ node.cancelListen(key, token);
 
 #### Filters
 
-Using a filter is pretty straightforward:
+A filter is an `std::function<bool(const dht::Value&)>` predicate to filter values.
 
 ```cpp
-Value::Id id = 5;
-auto filter = [id](Value& v) {
-    return v.id == id;
+auto coolValueFilter = [](const dht::Value& v) {
+    return v.user_type == "cool" and v.data.size() < 64;
 };
-node.get(
-    dht::InfoHash::get("some_key"),
-    [](const std::vector<std::shared_ptr<dht::Value>>& values) {
-        for (const auto& v : values)
-            std::cout << "This value passed through the filter (its id is 5) " << *v << std::endl;
+node.get("coolKey"),
+    [](const std::shared_ptr<dht::Value>& value) {
+        std::cout << "That's a cool value: " << *v << std::endl;
         return true; // keep looking for values
     },
     [](bool success) {
-        std::cout << "Get finished with " << (success ? "success" : "failure") << std::endl;
-    }, filter
-);
+        std::cout << "Op went " << (success ? "cool" : "not cool") << std::endl;
+    },
+    filter);
 ```
 
 As you can see, the `Value::Filter` class is really flexible. However, this filtering is only going to be processed on the local node upon receiving values in a response. What if you know that the storage you're interested in is hosting a high number of values and you don't want to trigger big traffic. *Use queries!*
