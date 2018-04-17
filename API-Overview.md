@@ -118,11 +118,10 @@ void Dht::put(const InfoHash& key, const std::shared_ptr<Value>& value, DoneCall
 `Put` initiates publication of a value on the network at the provided `key`. See [Data serialization](https://github.com/savoirfairelinux/opendht/wiki/Data-serialization) for more information about how to build a `dht::Value` instance. An optional `DoneCallback` is called on operation completion (success or failure).<br>
 If the value ID is `dht::Value::INVALID_ID` (0) when `put` is called, the `Value::id` field is set during the operation to identify the value.<br>
 A value remains on the network for its lifetime (default 10 minutes).
-Call put with the same key and value to refresh the expiration deadline.
-Values can't be edited by default. Calling put for th
-If a value with the same value ID exists on the network 
-Clear (non-signed, non-encrypted) values can't be edited:
-The put operation takes two mandatory arguments: the key/infohash and the value to store. 
+Use `put` with the same key and value to refresh the expiration deadline.
+Values can't be edited by default (with the exception of signed values). 
+If a value with the same value ID exists on the network the new value is ignored by default.
+
 Example using Dht::put:
 ```c++
 const char* my_data = "42 cats";
