@@ -120,7 +120,7 @@ If the value ID is `dht::Value::INVALID_ID` (0) when `put` is called, the `Value
 A value remains on the network for its lifetime (default 10 minutes).
 Use `put` with the same key and value to refresh the expiration deadline.
 Values can't be edited by default (with the exception of signed values). 
-If a value with the same value ID exists on the network the new value is ignored by default.
+If a value with the same value ID exists on the network, the new value is by default ignored by the network.
 
 Example using Dht::put:
 ```c++
@@ -139,7 +139,7 @@ node.put(
 size_t Dht::listen(const InfoHash& key, GetCallback cb, Value::Filter q = {}, Query q = {});
 ```
 
-Listen will initiate a search on the network to find values associated with the provided `key` and will keep being informed of new values published at `key`, calling the provided callback function `cb` every time there is a new or changed value at key, until the callback `cb` returns false or the operation is canceled with `bool cancelListen(const InfoHash& key, size_t token)`, where `token` is the return value from `listen`. Calling `cancelListen` has the same effect as returning false from the callback.
+Listen initiates a search on the network to find values associated with the provided `key` and will keep being informed of new values published at `key`, calling the provided callback function `cb` every time there is a new or changed value at key, until the callback `cb` returns false or the operation is canceled with `bool cancelListen(const InfoHash& key, size_t token)`, where `token` is the return value from `listen`. Calling `cancelListen` has the same effect as returning false from the callback.
 
 Example using Dht::listen:
 ```c++
@@ -153,7 +153,7 @@ auto token = node.listen(key,
 );
 
 // later
-node.cancelListen(key, token);
+node.cancelListen(key, std::move(token));
 ```
 
 Listen with type template for automatic deserialization:
