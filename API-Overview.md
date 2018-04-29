@@ -7,12 +7,12 @@ OpenDHT offers the following features:
 * Different values under a same key can be distinguished by a key-unique 64 bits ID.
 * Every value also has a "value type". Each value type defines potentially complex storage, edition and expiration policies, allowing  for instance different value expiration times. The set of supported "value types" is hardcoded and known by every node.
 
-Note that OpenDHT is not compatible with the Mainline Bittorrent DHT (which only stores IP addresses).
+Note that OpenDHT is not compatible with the Mainline Bittorrent DHT.
 
 An optional public-key cryptography layer on top of the DHT allows to put signed or encrypted data on the DHT. Signed values can then be edited, only by their owner (as verified cryptographically).
 Signed values retrieved from the DHT are automatically checked and will only be presented to the user if the signature verification succeeds.
 
-The identity layer also publishes a (usually self-signed) certificate on the DHT that can be used to encrypt data for other nodes. Encrypted values are always signed, and the signature is part of the encrypted data, to hide the signer identity during transmission. For this reason, like other non-signed values, encrypted values can't be edited (because storage nodes can't check the identity of the author).
+The identity layer also publishes a (usually self-signed) certificate on the DHT that can be used to encrypt data for other nodes. Encrypted values are always signed, and the signature is part of the encrypted data, to hide the signer identity during transmission. For this reason, like other non-signed values, encrypted values can't be edited (because storage nodes can't verify the identity of the author).
 
 ## The OpenDHT API
 
@@ -23,8 +23,8 @@ OpenDHT uses the `dht` C++ namespace and is composed by a few major classes :
 * **Value::Filter** is a class inheriting from `std::function<bool(Value&)>`. It lets you define whether a value should be returned to the user. It also defines some useful methods like `chain(Value::Filter&&)` and `chainOr(Value::Filter&&)`.
 * **Query** much like the filters, the `Query` lets you filter values, but also fields in each value. It pretty much defines an *SQL* `SELECT, WHERE` statements. In fact, one of it's constructors literally takes an SQL-ish fromatted string as parameter. Fields on which `SELECT` and `WHERE` operations are permitted are listed in `Value::Fields`. This is a subset of the fields a `Value` contains. *The most meaningful distinction between the query and the filter is that the query is going to be executed by the remote nodes, giving you a better control over the traffic triggered by your usage of the library.*
 * **Dht** is the class implementing the actual distributed hash table and providing basic operations. It requires an already-open UDP socket to send packets. When used alone, the `Dht::periodic` method must be called regularly and when a packet is received.
-* **SecureDht** is a child class of `dht::Dht` that exposes its APIs and will transparently check signed values (for _get_ and _listen_ operations), decrypt encrypted values (that we can decrypt), and provide additional methods to publish signed or encrypted values.
-* **DhtRunner** provides a thread-safe interface to SecureDht and manages UDP sockets. DhtRunner is what most applications implementing OpenDHT should use: the instance can be safely shared to be used independently by various components or threads, with networking managed transparently. DhtRunner can launch a dedicated thread or be integrated in the program main loop.
+* **SecureDht** is a child class of `dht::Dht` that exposes its APIs and transparently checks signed values (for _get_ and _listen_ operations), decrypt encrypted values, and provide additional methods to publish signed or encrypted values.
+* **DhtRunner** provides a thread-safe interface to SecureDht and manages UDP sockets. DhtRunner is what most applications implementing OpenDHT should use: the instance can be safely shared to be used independently by various components or threads, with networking managed transparently. DhtRunner can launch a dedicated thread or be integrated in the program loop.
 
 ### Callbacks
 
@@ -32,7 +32,7 @@ Get/listen operations take a callback argument of type **GetCallback** or **GetC
 ```c++
 using GetCallback = std::function<bool(const std::vector<std::shared_ptr<dht::Value>>& values)>;
 
-using GetCallbackSimple = std::function<bool(const std::shared_ptr<dht::Value>& values)>;
+using GetCallbackSimple = std::function<bool(const std::shared_ptr<dht::Value>& value)>;
 ```
 
 Query operations take a callback argument of type **QueryCallback**, defined as:
@@ -55,7 +55,7 @@ Dht::Dht(int s, int s6, const InfoHash& id)
 
 The constructor takes open IPv4, IPv6 UDP sockets used to send packets, and the node ID. At least one open socket must be provided for the Dht instance to be considered running. If a valid socket is not provided the value `-1` should be passed instead.
 
-Most apps implementing OpenDHT should use the class DhtRunner that will instantiate Dht, handle networking transparently and provide a thread-safe interface to the dht instance.
+Most apps using OpenDHT should use the class DhtRunner that will instantiate Dht, handle networking transparently and provide a thread-safe interface to the dht instance.
 
 * **Get**
 
