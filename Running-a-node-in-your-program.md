@@ -39,7 +39,7 @@ void bootstrap(const char* host, const char* service);
 void bootstrap(const std::vector<std::pair<sockaddr_storage, socklen_t>>& nodes);
 void bootstrap(const std::vector<Dht::NodeExport>& nodes);
 ```
-The first two will ping specified IPs. First version will resolve a string representation to an actual IP, the second method takes raw `sockaddr` structures.
+The first two will ping specified IP addresses. First version will resolve a string representation to an actual IP address, the second method takes raw `sockaddr` structures.
 
 The third method is recommended when joining a known network. It will add previously known nodes to the routing table and only try to contact them if necessary. It takes a list of `Dht::NodeExport`, obtained during previous runs using `exportNodes()`. `Dht::NodeExport` is a public structure defined as:
 ```c++
