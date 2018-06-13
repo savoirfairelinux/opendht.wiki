@@ -23,10 +23,6 @@ Follow these instructions to install OpenDHT dependencies depending on your syst
 ### Debian/Ubuntu
 Msgpack-c is not packaged in Debian and Ubuntu (until 17.04) so it has to be built separately.
 
-Build were tested on:
-* Ubuntu 16.04 LTS
-* Raspbian (Raspberry Pi - ARM)
-
 ```sh
 # Install GnuTLS 3, Readline and Nettle, Ubuntu 16.10+
 sudo apt-get install libncurses5-dev libreadline-dev nettle-dev libgnutls28-dev
@@ -53,7 +49,7 @@ sudo make install
 
 ### Fedora
 Msgpack-c 1.3+ is available since **Fedora 23**.
-For previous Fedora versions, refer to the above instructions for Debian to install msgpack-c.
+For previous Fedora versions, refer to the above instructions for Ubuntu to install msgpack-c.
 
 ```sh
 # Install GnuTLS, Readline and msgpack-c
@@ -63,8 +59,6 @@ sudo dnf install python3-Cython python3-devel redhat-rpm-config
 ```
 
 ### macOS
-Using a recent Clang/LLVM version is recommended on OS X.
-
 ```sh
 brew install gnutls msgpack
 ```
