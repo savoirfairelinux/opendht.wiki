@@ -187,7 +187,8 @@ A filter is an `std::function<bool(const dht::Value&)>` predicate to filter valu
 auto coolValueFilter = [](const dht::Value& v) {
     return v.user_type == "cool" and v.data.size() < 64;
 };
-node.get("coolKey"),
+node.get(
+    dht::InfoHash::get("coolKey"),
     [](const std::shared_ptr<dht::Value>& value) {
         std::cout << "That's a cool value: " << *v << std::endl;
         return true; // keep looking for values
