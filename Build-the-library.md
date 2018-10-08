@@ -21,23 +21,28 @@ OpenDHT dependencies are:
 Follow these instructions to install OpenDHT dependencies depending on your system:
 
 ### Debian/Ubuntu
+
+**Ubuntu 18.04+:**
+```sh
+# Install OpenDHT dependencies
+sudo apt install libncurses5-dev libreadline-dev  nettle-dev libgnutls28-dev libargon2-0-dev libmsgpack-dev librestbed-dev libjsoncpp-dev
+
+# Install python binding dependencies
+sudo apt-get install cython3 python3-dev python3-setuptools
+```
+
+**Ubuntu 16.04:**
+
 Msgpack-c is not packaged in Debian and Ubuntu (until 17.04) so it has to be built separately.
 
 ```sh
-# Install GnuTLS 3, Readline and Nettle, Ubuntu 16.10+
-sudo apt install libncurses5-dev libreadline-dev libjsoncpp-dev nettle-dev libgnutls28-dev
-# Install GnuTLS 3, Readline and Nettle, Ubuntu 16.04
-# sudo apt-get install libncurses5-dev libreadline-dev libjsoncpp-dev nettle-dev libgnutls-dev
-# Install optional dependencies
-# sudo apt-get install librestbed-dev libjsoncpp-dev
-
-# Install Argon2, msgpack-c, jsoncpp (Ubuntu 17.04+)
-sudo apt install libargon2-0-dev libmsgpack-dev
+# Install OpenDHT dependencies
+sudo apt-get install libncurses5-dev libreadline-dev libjsoncpp-dev nettle-dev libgnutls-dev librestbed-dev libjsoncpp-dev
 
 # Install python binding dependencies
 sudo apt-get install cython3 python3-dev python3-setuptools
 
-# Build and install msgpack-c (Ubuntu 16.04 - 16.10)
+# Build and install msgpack-c
 sudo apt-get install build-essential cmake
 wget https://github.com/msgpack/msgpack-c/releases/download/cpp-2.1.1/msgpack-2.1.1.tar.gz
 tar -xzf msgpack-2.1.1.tar.gz
