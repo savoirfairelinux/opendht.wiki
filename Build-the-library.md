@@ -25,7 +25,7 @@ Msgpack-c is not packaged in Debian and Ubuntu (until 17.04) so it has to be bui
 
 ```sh
 # Install GnuTLS 3, Readline and Nettle, Ubuntu 16.10+
-sudo apt-get install libncurses5-dev libreadline-dev libjsoncpp-dev nettle-dev libgnutls28-dev
+sudo apt install libncurses5-dev libreadline-dev libjsoncpp-dev nettle-dev libgnutls28-dev
 # Install GnuTLS 3, Readline and Nettle, Ubuntu 16.04
 # sudo apt-get install libncurses5-dev libreadline-dev libjsoncpp-dev nettle-dev libgnutls-dev
 # Install optional dependencies
