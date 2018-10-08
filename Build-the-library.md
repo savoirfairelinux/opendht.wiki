@@ -25,7 +25,7 @@ Follow these instructions to install OpenDHT dependencies depending on your syst
 **Ubuntu 18.04+:**
 ```sh
 # Install OpenDHT dependencies
-sudo apt install libncurses5-dev libreadline-dev  nettle-dev libgnutls28-dev libargon2-0-dev libmsgpack-dev librestbed-dev libjsoncpp-dev
+sudo apt install libncurses5-dev libreadline-dev nettle-dev libgnutls28-dev libargon2-0-dev libmsgpack-dev librestbed-dev libjsoncpp-dev
 
 # Install python binding dependencies
 sudo apt-get install cython3 python3-dev python3-setuptools
