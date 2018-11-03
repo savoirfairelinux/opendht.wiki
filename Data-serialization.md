@@ -16,6 +16,7 @@ std::string the_data {"42 cats"};
 dht::Value the_dht_value {(const uint8_t*)the_data.data(), the_data.size()};
 // ...
 std::string the_data_from_value(the_dht_value.data.begin(), the_dht_value.data.end());
+assert(the_data == the_data_from_value);
 ```
 #### From structured data with MsgPack
 
