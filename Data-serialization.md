@@ -14,6 +14,8 @@ Example usage:
 ```c++
 std::string the_data {"42 cats"};
 dht::Value the_dht_value {(const uint8_t*)the_data.data(), the_data.size()};
+// ...
+std::string the_data_from_value(the_dht_value.data.begin(), the_dht_value.data.end());
 ```
 #### From structured data with MsgPack
 
@@ -41,6 +43,12 @@ dht::DhtRunner node;
 
 // Implicit conversion to `dht::Value`
 node.put("data_key", MyClass{"precious data", {42, 43, 44}} );
+
+// Conversion to MyClass (with get or listen)
+dht->get<MyClass>(key, [func](MyClass&& myObject) {
+    // use or move myObject
+}
+
 ```
 
 ### Customizing serialization
