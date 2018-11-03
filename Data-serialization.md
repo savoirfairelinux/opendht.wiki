@@ -45,7 +45,7 @@ dht::DhtRunner node;
 node.put("data_key", MyClass{"precious data", {42, 43, 44}} );
 
 // Conversion to MyClass (with get or listen)
-dht->get<MyClass>(key, [func](MyClass&& myObject) {
+dht->get<MyClass>(key, [](MyClass&& myObject) {
     // use or move myObject
 }
 
