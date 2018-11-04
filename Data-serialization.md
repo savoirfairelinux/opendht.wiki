@@ -49,6 +49,7 @@ node.put("data_key", MyClass{"precious data", {42, 43, 44}} );
 dht->get<MyClass>(key, [](MyClass&& myObject) {
     // use or move myObject
     // this callback is called when deserialization succeeds for a value
+    return true;
 }
 ```
 
