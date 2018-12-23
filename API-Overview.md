@@ -239,7 +239,7 @@ Query q1;
 q1.where.id(5); // the whole value with id=5 will be sent
 
 Query q2 {{"SELECT value_type"}};
-// q2 the same as Query q("SELECT * WHERE value_type=10,user_type=foo_type");
+// q2 the same as Query q("SELECT value_type WHERE value_type=10,user_type=foo_type");
 q2.where.valueType(10).userType("foo_type");
 
 Query q3("SELECT id WHERE id=5"); // only the id=5 will be sent
