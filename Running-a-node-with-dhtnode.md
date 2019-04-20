@@ -18,15 +18,21 @@ systemctl enable dhtnode
 
 ## Running dhtnode directly
 
-`dhtnode [-p local_port] [-b bootstrap_host:port] [-i] [-v]`
-* `-b` allows to specify a bootstrap node address.
-* `-p` allows to specify the local UDP port to bind (optional). If not set, will use any available port. Note that the default OpenDHT port (to ideally use for public nodes) is 4222.
-* `-i` will generate a DHT "identity" with the node (RSA key pair, and certificate published on the DHT). Required to perform cryptographic operations (encrypt/sign values).
-* `-v` will enable debug logs for OpenDHT to standard output.
+`dhtnode [-p local_port] [-b bootstrap_host:port] [-i] [-D] [-f] [-v [-l logfile|-L]] [-s|-d]`
+* `-b` allows to specify a bootstrap node address
+* `-p` allows to specify the local UDP port to bind (optional). If not set, will use any available port. Note that the default OpenDHT port (to ideally use for public nodes) is `4222`
+* `-D` enables the multicast automatic local peer discovery mechanism
+* `-f` allows to specify a file path to persist/load the node state (routing table and values)
+* `-i` enables generating a DHT "identity" with the node (RSA key pair, and certificate published on the DHT). Required to perform cryptographic operations (encrypt/sign values)
+* `-v` enables logging, to standard output by default
+* `-L` logs to syslog
+* `-l` logs to a specified file path
+* `-s` enables service mode (non-forking daemon)
+* `-d` enables daemon mode (forking daemon, `-v` logs to syslog by default)
 
 for instance:
 
-`dhtnode -b bootstrap.ring.cx:4222` will run a node and use bootstrap.ring.cx port 4222 as a bootstrap node.
+`dhtnode -b bootstrap.jami.net:4222` will run a node and use bootstrap.jami.net port 4222 as a bootstrap node.
 
 ## Commands
 
