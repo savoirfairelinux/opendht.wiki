@@ -19,7 +19,7 @@ systemctl enable dhtnode
 ## Running dhtnode directly
 
 `dhtnode [-p local_port] [-b bootstrap_host:port] [-i] [-D] [-f] [-v [-l logfile|-L]] [-s|-d]`
-* `-b` allows to specify a bootstrap node address
+* `-b` allows to specify a bootstrap node address (can be any running node of the DHT network)
 * `-p` allows to specify the local UDP port to bind (optional). If not set, will use any available port. Note that the default OpenDHT port (to ideally use for public nodes) is `4222`
 * `-D` enables the multicast automatic local peer discovery mechanism
 * `-f` allows to specify a file path to persist/load the node state (routing table and values)
