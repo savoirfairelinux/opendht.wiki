@@ -33,6 +33,8 @@ Calling `run` while the instance is already running has no effect.
 
 ### Joining an existing network
 
+On a local network, the simplest way to initiate or join a network is to use [Peer Discovery](https://github.com/savoirfairelinux/opendht/wiki/Peer-discovery). This will use IP multicast to find and add DHT peers.
+
 A node can join an existing OpenDHT network through any connected node. The recommended method to join a network is to use one of:
 ```c++
 void bootstrap(const char* host, const char* service);
