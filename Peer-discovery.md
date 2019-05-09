@@ -1,9 +1,11 @@
 The Peer Discovery APIs allows to make use of IPv4/IPv6 multicast to publish information about services available on a local network and advertise a local service.
 
-## Using built-in peer discovery in `dht::DhtRunner`
+## Using peer discovery with `dht::DhtRunner`
 
-Use the `peer_discover` and `peer_publish` configuration options to enable DHT node discovery or advertisement.
-When enabled, DHT peers will automatically add each others to their routing tables upon discovery.
+Without peer discovery, DHT nodes need to be bootstrapped to any existing node to join a DHT network.
+
+Use the `peer_discover` and `peer_publish` configuration options to enable DHT node discovery and/or advertisement.
+When enabled, DHT peers will automatically add each others to their routing tables upon discovery, creating an ad-hoc DHT network on top of the local network.
 
 ## Using Peer Discovery standalone
 
