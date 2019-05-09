@@ -53,10 +53,11 @@ discovery.stopPublish(MY_SERVICE_NAME);
 ### Discovering remote services
 
 ```c++
-discovery.startDiscovery<ExampleServiceData>(MY_SERVICE_NAME, [](ExampleServiceData&& d, dht::SockAddr&& addr) {
-    addr.setPort(d.service_port);
-    std::cout << "Discovered some peer for our service at " << addr.toString() << std::cout;
-});
+discovery.startDiscovery<ExampleServiceData>(MY_SERVICE_NAME,
+    [](ExampleServiceData&& d, dht::SockAddr&& addr) {
+        addr.setPort(d.service_port);
+        std::cout << "Discovered some peer for our service at " << addr.toString() << std::cout;
+    });
 
 // later
 discovery.stopDiscovery(MY_SERVICE_NAME);
