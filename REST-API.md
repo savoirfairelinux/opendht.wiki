@@ -64,6 +64,52 @@ Will perform a `putSigned` operation on the given JSON serialized value.
 #### ENCRYPT
 Will perform a `putSigned` operation on the given JSON serialized value.
 
+example:
+
+1. Run a server with its own identity: `./tools/dhtnode --proxyserver 8000 -i`
+2. Run a destination node with its own identity:
+
+```
+./tools/dhtnode -D -i
+OpenDHT node 0fc83d530726b15b08094b79f835a9a9ec4b6633 running on IPv4 port 39838, IPv6 port 59777
+Public key ID 01b6579b7746827f380c17700ce231436214ca71
+```
+
+3. Write a file `DATA`:
+```
+{
+  "to":"01b6579b7746827f380c17700ce231436214ca71",
+  "data":"ZW5jb2RlCg=="
+}
+```
+
+4. Use it to do your query
+```
+curl -X ENCRYPT -d "@DATA" http://localhost:8000/opendht
+{"data":"ZW5jb2RlCg==","id":"0","type":0}
+```
+
+5. The destination node can now get the data:
+```
+>> g opendht
+Using h(opendht) = 5a1e0310bd25f4775637cd51b5a378b404b116fc
+>> Get: found 1 value(s) after 58.288695 ms
+	Value[id:8762cf334c38d1eb signed (v0) decrypted Data (type: 0 ): 656e636f64650a]
+Get: completed, took 2.433854 s
+```
+
+Note: If you run another node with another identity, you will not be able to see encrypted data (just signed one)
+```
+./tools/dhtnode -D -i                                     
+OpenDHT node 21e3701a94a79d5f3de3c1b2458dfc68aff8f54c running on IPv4 port 46274, IPv6 port 38043
+Public key ID b0cd21eb000f9e49bf7e34b202ddd3a68401eb1b
+ (type 'h' or 'help' for a list of possible commands)
+
+>> g opendht
+Using h(opendht) = 5a1e0310bd25f4775637cd51b5a378b404b116fc
+>> Get: completed, took 2.355259 s
+```
+
 ### PUSH NOTIFICATIONS
 
 #### SUBSCRIBE
