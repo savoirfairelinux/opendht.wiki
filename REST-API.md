@@ -54,6 +54,8 @@ For example, if someone put Values for hash `2346ad27d7568ba9896f1b7da6b5991251d
 (...)
 ```
 
+NOTE: The connection has no timeout. It will perform a LISTEN on the DHT until the connection is closed
+
 ### IDENTITY
 
 The proxy can have the ability to sign or encrypt values. If this ability is activated, it will result in two endpoints:
