@@ -29,11 +29,11 @@ systemctl enable dhtnode
 * `-l` logs to a specified file path
 * `-s` enables service mode (non-forking daemon)
 * `-d` enables daemon mode (forking daemon, `-v` logs to syslog by default)
-* `-i` enables generating a DHT "identity" with the node (RSA key pair, and certificate published on the DHT). Required to perform cryptographic operations (encrypt/sign values)
+* `-i` enables generating a DHT "identity" with the node (RSA key pair, and certificate published on the DHT). Required to perform cryptographic operations (encrypt/sign values) if no private key file is provided.
 * `--save-identity` save generated identity (certificate and private key) to given file prefix
-* `--certificate` load identity certificate from given file
-* `--privkey` load identity private key from given file
-* `--privkey-password` use private key password for loading and saving
+* `--privkey` load identity private key from given file. Required to perform cryptographic operations if no identity is generated.
+* `--privkey-password` use private key password when loading and saving a private key from file.
+* `--certificate` load identity certificate from given file. If specified, the certificate is published on the DHT.
 
 for instance:
 
