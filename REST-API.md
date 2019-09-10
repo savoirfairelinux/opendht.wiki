@@ -132,3 +132,21 @@ when an error occurs, the request to the API should give a JSON like:
 {"err": "the detail"}
 ```
 with a code 503 if the proxy is not connected to a DHT, 400 if the data given is malformed, 502 if an error occurs (when putting a value for example).
+
+## New API
+
+In order to avoid custom HTTP methods in future, we decided to design a new API with a standard REST design.
+
+We kept the past routes active if you compile with ```http_parser``` fork. Here are the new routes, we added:
+```
+GET /node/info
+GET /node/stats
+GET /key/{infohash}
+POST /key/{infohash}
+GET /key/{infohash}/options
+GET /key/{infohash}/listen
+SUBSCRIBE /key/{infohash}
+UNSUBSCRIBE /key/{infohash}
+POST /key/{infohash}/sign
+POST /key/{infohash}/encrypt
+```
