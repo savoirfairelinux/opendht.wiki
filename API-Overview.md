@@ -141,7 +141,7 @@ node.put(
 * **Listen**
 
 ```c++
-size_t Dht::listen(const InfoHash& key, GetCallback cb, Value::Filter q = {}, Query q = {});
+size_t Dht::listen(const InfoHash& key, ValueCallback cb, Value::Filter q = {}, Query q = {});
 ```
 
 Listen initiates a search on the network to find values associated with the provided `key` and will keep being informed of new values published at `key`, calling the provided callback function `cb` every time there is a new or changed value at key, until the callback `cb` returns false or the operation is canceled with `bool cancelListen(const InfoHash& key, size_t token)`, where `token` is the return value from `listen`. Calling `cancelListen` has the same effect as returning false from the callback.
@@ -150,9 +150,9 @@ Example using Dht::listen:
 ```c++
 auto key = dht::InfoHash::get("some_key");
 auto token = node.listen(key,
-    [](const std::vector<std::shared_ptr<dht::Value>>& values) {
+    [](const std::vector<std::shared_ptr<dht::Value>>& values, bool expired) {
         for (const auto& v : values)
-            std::cout << "Found value: " << *v << std::endl;
+            std::cout << "Found value: " << *v << ", " << (expired ? "expired" : "added") << std::endl;
         return true; // keep listening
     }
 );
