@@ -28,11 +28,16 @@ OpenDHT uses the `dht` C++ namespace and is composed by a few major classes :
 
 ### Callbacks
 
-Get/listen operations take a callback argument of type **GetCallback** or **GetCallbackSimple** (both can be used):
+Get operations take a callback argument of type **GetCallback** or **GetCallbackSimple** (both can be used):
 ```c++
 using GetCallback = std::function<bool(const std::vector<std::shared_ptr<dht::Value>>& values)>;
 
 using GetCallbackSimple = std::function<bool(const std::shared_ptr<dht::Value>& value)>;
+```
+
+Listen operations take a callback argument of type **ValueCallback** allowing to know when a new value is found and expires (expired is false when the value is first found and true when it expires):
+```c++
+using ValueCallback = std::function<bool(const std::vector<std::shared_ptr<Value>>& values, bool expired)>;
 ```
 
 Query operations take a callback argument of type **QueryCallback**, defined as:
