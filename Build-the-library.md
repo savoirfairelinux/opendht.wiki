@@ -15,7 +15,7 @@ OpenDHT dependencies are:
 * Cython, an optional dependency for the Python bindings.
 
 ### Optional dependencies
-* restbed 4.0+, used for the REST API.
+* restinio 4.0+, used for the REST API.
 * jsoncpp 1.7.4-3+, used for the REST API.
 
 Follow these instructions to install OpenDHT dependencies depending on your system:
