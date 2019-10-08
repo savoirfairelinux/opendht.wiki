@@ -34,10 +34,16 @@ systemctl enable dhtnode
 * `--privkey` load identity private key from given file. Required to perform cryptographic operations if no identity is generated.
 * `--privkey-password` use private key password when loading and saving a private key from file.
 * `--certificate` load identity certificate from given file. If specified, the certificate is published on the DHT.
+* `--proxyserver` specify a port to run a proxy server
+* `--proxyclient` use the proxyserver specified
 
 for instance:
 
 `dhtnode -b bootstrap.jami.net:4222` will run a node and use bootstrap.jami.net port 4222 as a bootstrap node.
+
+`dhtnode -b bootstrap.jami.net:4222 --proxyserver 8000` will run a node with a proxy server available on port 8000.
+
+`dhtnode --proxyserver dhtproxy.jami.net:80` will run a node using dhtproxy.jami.net port 80 as a proxy.
 
 ## Commands
 
