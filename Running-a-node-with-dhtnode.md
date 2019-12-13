@@ -6,7 +6,7 @@ dhtnode is a command-line utility included with OpenDHT to run, control and moni
 docker run -d -p4222:4222/udp aberaud/opendht dhtnode -b bootstrap.jami.net -p 4222 -s
 ```
 
-Then in the bootstrap settings, you can add your ip or server host. Note, port 4222 should be accessible.
+Then you can use your node as a bootstrap for any services that use opendht. Note, port 4222 should be accessible.
 
 Note, this dhtnode doesn't embed a dhtproxy
 
