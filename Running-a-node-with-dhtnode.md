@@ -1,6 +1,6 @@
 dhtnode is a command-line utility included with OpenDHT to run, control and monitor an OpenDHT node.
 
-## Using Docker
+## Running a bootstrap using Docker
 
 ```
 docker run -d -p4222:4222/udp aberaud/opendht dhtnode -b bootstrap.jami.net -p 4222 -s
