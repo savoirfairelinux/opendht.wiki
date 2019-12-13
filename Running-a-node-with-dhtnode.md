@@ -1,5 +1,15 @@
 dhtnode is a command-line utility included with OpenDHT to run, control and monitor an OpenDHT node.
 
+## Using docker
+
+```
+docker run -ti -p4222:4222/udp aberaud/opendht dhtnode -b bootstrap.jami.net
+```
+
+Then in the bootstrap settings, you can add your ip or server host. Note, port 4222 should be accessible.
+
+Note, this dhtnode doesn't embed a dhtproxy
+
 ## Using the systemd service (GNU/Linux with systemd)
 
 OpenDHT includes a systemd service for dhtnode starting from version 1.3.4.
