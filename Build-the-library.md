@@ -18,6 +18,8 @@ OpenDHT dependencies are:
 * restinio v.0.5.1.2, used for the REST API.
 * jsoncpp 1.7.4-3+, used for the REST API.
 
+if OPENDHT_PROXY_HTTP_PARSER_FORK is On, build with https://github.com/binarytrails/http_parser/archive/v2.9.3.tar.gz
+
 Follow these instructions to install OpenDHT dependencies depending on your system:
 
 ### Debian/Ubuntu
