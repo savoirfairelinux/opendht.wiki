@@ -2,7 +2,7 @@
 
 ### Introduction
 
-OpenDHT is a C++11 Kademlia distributed hash table implementation.
+OpenDHT is a C++14 Kademlia distributed hash table implementation.
 
 ### Documentation
 
