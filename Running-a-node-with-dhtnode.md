@@ -26,6 +26,9 @@ Or enable dhtnode to run automatically on startup using:
 systemctl enable dhtnode
 ```
 
+Note: The default bootstrap server and port (`DHT_ARGS`) are specified in the `/etc/dhtnode.conf` file. It is also possible to change the default value of `DHT_ARGS` via `tools/systemd/dhtnode.conf` prior to compilation.
+
+
 ## Running dhtnode directly
 
 `dhtnode [-p local_port] [-b bootstrap_host:port] [-n netid] [-i] [-D] [-f] [-v [-l logfile|-L]] [-s|-d] `
