@@ -31,7 +31,7 @@ sudo apt install libncurses5-dev libreadline-dev nettle-dev libgnutls28-dev liba
 # Install python binding dependencies
 sudo apt-get install cython3 python3-dev python3-setuptools
 
-# Build & install restinio
+# Build & install restinio (for proxy server/client):
 mkdir restinio && cd restinio \
     && wget https://github.com/aberaud/restinio/archive/2c0b6f5e5ba04d7a74e8406a3df1fd433680599d.tar.gz \
     && ls -l && tar -xzf 2c0b6f5e5ba04d7a74e8406a3df1fd433680599d.tar.gz \
