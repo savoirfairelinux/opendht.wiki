@@ -24,42 +24,13 @@ Follow these instructions to install OpenDHT dependencies depending on your syst
 
 ### Debian/Ubuntu
 
-**Ubuntu 20.04:**
-```sh
-# Install OpenDHT dependencies
-sudo apt install build-essential pkg-config cmake git wget autotools-dev autoconf libncurses5-dev libreadline-dev nettle-dev libcppunit-devlibgnutls28-dev libuv1-dev libjsoncpp-dev libargon2-dev libssl-dev libfmt-dev libhttp-parser-dev libasio-dev libmsgpack-dev
-# Install python binding dependencies
-sudo apt-get install cython3 python3-dev python3-setuptools
-```
-
 **Ubuntu 18.04+:**
 ```sh
 # Install OpenDHT dependencies
-sudo apt install libncurses5-dev libreadline-dev nettle-dev libgnutls28-dev libargon2-0-dev libmsgpack-dev librestbed-dev libjsoncpp-dev
+sudo apt install libncurses5-dev libreadline-dev nettle-dev libgnutls28-dev libargon2-0-dev libmsgpack-dev  libssl-dev libfmt-dev libjsoncpp-dev libhttp-parser-dev libasio-dev
 
 # Install python binding dependencies
 sudo apt-get install cython3 python3-dev python3-setuptools
-```
-
-**Ubuntu 16.04:**
-
-Msgpack-c is not packaged in Debian and Ubuntu (until 17.04) so it has to be built separately.
-
-```sh
-# Install OpenDHT dependencies
-sudo apt-get install libncurses5-dev libreadline-dev libjsoncpp-dev nettle-dev libgnutls-dev librestbed-dev libjsoncpp-dev
-
-# Install python binding dependencies
-sudo apt-get install cython3 python3-dev python3-setuptools
-
-# Build and install msgpack-c
-sudo apt-get install build-essential cmake
-wget https://github.com/msgpack/msgpack-c/releases/download/cpp-2.1.1/msgpack-2.1.1.tar.gz
-tar -xzf msgpack-2.1.1.tar.gz
-cd msgpack-2.1.1 && mkdir build && cd build
-cmake -DMSGPACK_CXX11=ON -DMSGPACK_BUILD_EXAMPLES=OFF -DCMAKE_INSTALL_PREFIX=/usr ..
-make -j4
-sudo make install
 ```
 
 ### Fedora
