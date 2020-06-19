@@ -24,6 +24,14 @@ Follow these instructions to install OpenDHT dependencies depending on your syst
 
 ### Debian/Ubuntu
 
+**Ubuntu 20.04:**
+```sh
+# Install OpenDHT dependencies
+sudo apt install build-essential pkg-config cmake git wget autotools-dev autoconf libncurses5-dev libreadline-dev nettle-dev libcppunit-devlibgnutls28-dev libuv1-dev libjsoncpp-dev libargon2-dev libssl-dev libfmt-dev libhttp-parser-dev libasio-dev libmsgpack-dev
+# Install python binding dependencies
+sudo apt-get install cython3 python3-dev python3-setuptools
+```
+
 **Ubuntu 18.04+:**
 ```sh
 # Install OpenDHT dependencies
