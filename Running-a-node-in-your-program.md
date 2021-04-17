@@ -1,7 +1,7 @@
-A DHT node can be implemented in C++ as an instance of the `dht::Dht` class standalone, integrated in your program main loop, or by using the helper class dht::DhtRunner (recommended).
+A DHT node can be implemented in C++ as an instance of the `dht::Dht` class standalone, integrated into your program main loop, or by using the helper class dht::DhtRunner (recommended).
 
 ### Running a node with `dht::DhtRunner`
-The class `dht::DhtRunner` provides a thread-safe access to the running DHT instance and also manages network sockets.
+The class `dht::DhtRunner` provides thread-safe access to the running DHT instance and also manages network sockets.
 
 `DhtRunner` actually runs an instance of `dht::SecureDht` so that cryptographic operations are made available. An identity (RSA key pair) can be optionally provided to sign/encrypt values (see `DhtRunner::run`).
 
@@ -22,7 +22,7 @@ node.join();
 
 The `run` method is defined as:
 ```c++
-void run(in_port_t port, const crypto::Identity identity, bool threaded = false, StatusCallback status_cb = nullptr);
+void run(in_port_t port, const crypto::Identity identity, bool threaded = true, StatusCallback status_cb = nullptr);
 ```
 * `port` is the UDP port to bind.
 * `identity` is the RSA keypair to use for the crypto layer. An new keypair can be generated with `dht::crypto::generateIdentity()`.
@@ -41,18 +41,11 @@ void bootstrap(const char* host, const char* service);
 void bootstrap(const std::vector<std::pair<sockaddr_storage, socklen_t>>& nodes);
 void bootstrap(const std::vector<Dht::NodeExport>& nodes);
 ```
-The first two will ping specified IP addresses. First version will resolve a string representation to an actual IP address, the second method takes raw `sockaddr` structures.
+The first two will ping specified IP addresses. The first version will resolve a string representation to an actual IP address, the second method takes raw `sockaddr` structures.
 
-The third method is recommended when joining a known network. It will add previously known nodes to the routing table and only try to contact them if necessary. It takes a list of `Dht::NodeExport`, obtained during previous runs using `exportNodes()`. `Dht::NodeExport` is a public structure defined as:
-```c++
-struct NodeExport {
-    InfoHash id;
-    sockaddr_storage ss;
-    socklen_t sslen;
-};
-```
+The third method is recommended when joining a known network. It will add previously known nodes to the routing table and only try to contact them if necessary. It takes a list of the `Dht::NodeExport` structure, obtained during previous runs using `exportNodes()`.
 
-Since OpenDHT 1.3.7, `Dht::NodeExport` is msgpack-serializable so that the result of `exportNodes()`
+`Dht::NodeExport` is msgpack-serializable so that the result of `exportNodes()`
 can be easily serialized/unserialized as in this example:
 ```c++
 dht::DhtRunner node;
