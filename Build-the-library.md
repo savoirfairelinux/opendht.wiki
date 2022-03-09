@@ -52,8 +52,7 @@ sudo dnf install python3-Cython python3-devel redhat-rpm-config
 
 ### macOS
 ```sh
-brew install gnutls msgpack
-brew install asio
+brew install gnutls msgpack-cxx argon2 asio
 ```
 
 ## Build
