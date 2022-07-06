@@ -8,8 +8,6 @@ docker run -d -p4222:4222/udp ghcr.io/savoirfairelinux/opendht/opendht dhtnode -
 
 Then you can use your node as a bootstrap for any services that use opendht. Port 4222 will be used.
 
-Note: this dhtnode doesn't embed a dhtproxy
-
 ## Using the systemd service (GNU/Linux with systemd)
 
 On Debian and derivatives you might use the official [![DebianBadge](https://badges.debian.net/badges/debian/stable/dhtnode/version.svg)](https://packages.debian.org/stable/dhtnode) package
