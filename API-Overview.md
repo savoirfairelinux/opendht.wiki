@@ -201,7 +201,7 @@ node.get(
     [](bool success) {
         std::cout << "Op went " << (success ? "cool" : "not cool") << std::endl;
     },
-    filter);
+    coolValueFilter);
 ```
 
 As you can see, the `Value::Filter` class is really flexible. However, this filtering is only going to be processed on the local node upon receiving values in a response. What if you know that the storage you're interested in is hosting a high number of values and you don't want to trigger big traffic. *Use queries!*
