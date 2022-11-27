@@ -1,9 +1,9 @@
-A DHT node can be implemented in C++ as an instance of the `dht::Dht` class standalone, integrated into your program main loop, or by using the helper class dht::DhtRunner (recommended).
+A DHT node can be implemented in C++ as an instance of the `dht::Dht` class standalone, integrated into your program's main loop, or by using the helper class `dht::DhtRunner` (recommended).
 
 ### Running a node with `dht::DhtRunner`
 The class `dht::DhtRunner` provides thread-safe access to the running DHT instance and also manages network sockets.
 
-`DhtRunner` actually runs an instance of `dht::SecureDht` so that cryptographic operations are made available. An identity (RSA key pair) can be optionally provided to sign/encrypt values (see `DhtRunner::run`).
+`DhtRunner` runs an instance of `dht::SecureDht` so that cryptographic operations are made available. An identity (RSA key pair) can be optionally provided to sign/encrypt values (see `DhtRunner::run`).
 
 ```c++
 dht::DhtRunner node;
@@ -25,7 +25,7 @@ The `run` method is defined as:
 void run(in_port_t port, const crypto::Identity identity, bool threaded = true, StatusCallback status_cb = nullptr);
 ```
 * `port` is the UDP port to bind.
-* `identity` is the RSA keypair to use for the crypto layer. An new keypair can be generated with `dht::crypto::generateIdentity()`.
+* `identity` is the RSA keypair to use for the crypto layer. A new key pair can be generated with `dht::crypto::generateIdentity()`.
 * `threaded` defines if a new thread will be launched to run the DHT. If `true`, no further action is required to have a working DHT. If false (default), `DhtRunner::loop()` has to be called regularly.
 * `status_cb` is a status callback informing about the connection state of the DHT (connecting, connected..) for both IPv4 and IPv6.
 
