@@ -211,8 +211,8 @@ As you can see, the `Value::Filter` class is really flexible. However, this filt
 An equivalent to the last example, but using queries is as follows:
 
 ```cpp
-Where w;
-w.id(5); /* the same as Where w("WHERE id=5"); */
+dht::Where w;
+w.id(5); /* the same as dht::Where w("WHERE id=5"); */
 node.get(
     dht::InfoHash::get("some_key"),
     [](const std::vector<std::shared_ptr<dht::Value>>& values) {
@@ -251,7 +251,7 @@ Query q3("SELECT id WHERE id=5"); // only the id=5 will be sent
 
 q1.isSatisfiedBy(q3); // false
 q2.isSatisfiedBy(q1); // false
-q3.isSatisfiedBy(q1); // true
+q3.isSatisfiedBy(q1); // true because q1 yields all the response data q3 would have or more
 q2.isSatisfiedBy(q3); // false
 ```
 
