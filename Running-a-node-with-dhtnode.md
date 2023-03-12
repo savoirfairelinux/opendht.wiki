@@ -3,7 +3,7 @@ dhtnode is a command-line utility included with OpenDHT to run, control and moni
 ## Running a node using Docker
 
 ```
-docker run -d -p4222:4222/udp ghcr.io/savoirfairelinux/opendht/opendht dhtnode -b bootstrap.jami.net -p 4222 -s
+docker run -d -p4222:4222/udp ghcr.io/savoirfairelinux/opendht/opendht-alpine dhtnode -b bootstrap.jami.net -p 4222 -s
 ```
 
 Then you can use your node as a bootstrap for any services that use opendht. Port 4222 will be used.
