@@ -45,7 +45,7 @@ mkdir restinio && cd restinio \
 
 ```sh
 # Install GnuTLS, Readline and msgpack-c
-sudo dnf install readline-devel gnutls-devel msgpack-devel asio-devel libargon2-devel
+sudo dnf install readline-devel gnutls-devel msgpack-devel asio-devel libargon2-devel fmt-devel
 # Install python binding dependencies
 sudo dnf install python3-Cython python3-devel redhat-rpm-config
 ```
