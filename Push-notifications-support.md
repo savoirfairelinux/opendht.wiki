@@ -8,9 +8,9 @@ A dhtnode can forward values to a device via push notifications. The gateway sen
          |                    Distant Node             |  |   Device Vendor   |
          |                                             |  |                   |
          |+-------------------+     +----------------+ |  | +---------------+ |
-         ||                   |     |                | |  | |               | |
-         ||    OpenDHT Node   +----->  Push Gateway  +------> Push Provider | |
-         ||    (with proxy)   |     |                | |  | |    (FCM/APN)  | |
+         ||                   |     |   Push Gateway | |  | |               | |
+         ||    OpenDHT Node   +----->  (GoRush /     +------> Push Provider | |
+         ||    (with proxy)   |     |   UnifiedPush) | |  | |    (FCM/APN)  | |
          |+-^-----------------+     +----------------+ |  | +----+----------+ |
          +--|------------------------------------------+  +-------------------+
  OpenDHT    |                                                    |
@@ -42,9 +42,11 @@ The first thing to do is to ask a distant node to listen the DHT for a device. F
 ```
 Method: SUBSCRIBE  "/{InfoHash: .*}"
 Body: {"key": "device_key", (optional)"callback_id":y,
-(optional)"isAndroid":false (default true)}"
+"platform":"android"}"
 Return: {"token": x}" where x if a token to save
 ```
+
+Supported values for "platform": `android` (using gorush), `ios` (using gorush), `unifiedpush` (using the [UnifiedPush](https://unifiedpush.org/) API)
 
 where the client pass the device_key (the token previously generated for the device), if the device is an android device and a callback_id used to have the ability to have multiple listen for the same hash. The distant node will listen for this hash during six hours, after this the listen will stop (timeout) and the client should refresh this listen operations. To stop listening before the timeout, the client can call the `UNSUBSCRIBE` endpoint.
 
@@ -82,7 +84,7 @@ The proxy server send notifications to a push gateway. Here, we are currently us
 
 ### Push gateway
 
-For now, the DhtProxyServer uses a gorush push gateway which stores certificates for linked applications. the documentation is [here](https://github.com/appleboy/gorush/blob/master/README.md)
+The DhtProxyServer uses a [GoRush](https://github.com/appleboy/gorush/blob/master/README.md) or [UnifiedPush](https://unifiedpush.org/) push gateway which stores certificates for linked applications.
 
 Because the push gateway is strongly related to an application (because of the certificate), you only can send push notifications to an application with the related gateway. If you want to use your own gateway with an application, you should recompile the application with your own certificate. You can use any proxy node with any gateway but not any gateway with any application. And all applications will use FCM or APN.
 
