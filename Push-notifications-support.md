@@ -1,7 +1,3 @@
-# Goal
-
-A dht node should have the ability to send push notifications to clients to informs values.
-
 # Overview
 
 A dhtnode can forward values to a device via push notifications. The gateway send wake up notifications to device vendor push provider which sends a push notifications.
@@ -13,7 +9,7 @@ A dhtnode can forward values to a device via push notifications. The gateway sen
          |                                             |  |                   |
          |+-------------------+     +----------------+ |  | +---------------+ |
          ||                   |     |                | |  | |               | |
-         ||    OPENDHT Node   +----->  Push Gateway  +------> Push Provider | |
+         ||    OpenDHT Node   +----->  Push Gateway  +------> Push Provider | |
          ||    (with proxy)   |     |                | |  | |    (FCM/APN)  | |
          |+-^-----------------+     +----------------+ |  | +----+----------+ |
          +--|------------------------------------------+  +-------------------+
@@ -26,7 +22,7 @@ A dhtnode can forward values to a device via push notifications. The gateway sen
                 |    |                  
                 +----+
 
-           Android or iOs device
+           Android or iOS device
 ```
 
 # How it works
