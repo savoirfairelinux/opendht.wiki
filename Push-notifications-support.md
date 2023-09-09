@@ -28,7 +28,7 @@ A dhtnode can forward values to a device via push notifications. The gateway sen
 
 ## Applications certificates and tokens.
 
-To add the ability to handle push notifications both for iOs or Android, an application should have two things:
+To add the ability to handle push notifications both for iOS or Android, an application should have two things:
 
 1. A private certificate for the application to have the ability to push notifications for this app. This certificate is stored with the Push Gateway.
 2. A client token for each device, stored by the client device.
