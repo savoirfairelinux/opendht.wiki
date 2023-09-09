@@ -21,7 +21,6 @@ A dhtnode can forward values to a device via push notifications. The gateway sen
             +---+    |
                 |    |                  
                 +----+
-
            Android or iOS device
 ```
 
