@@ -292,7 +292,7 @@ This method requires `SecureDht` to be configured with a private key, used for s
 Value edition is only possible with signed values. It allows to replace a value at a specific key and value id with a different content.
 
 To edit a value, perform multiple calls to `putSigned` with the same key and value id.
-It is possible to reuse and modify the same `dht::Value` instance, as the signature is recomputed at every call to `putSigned`. In that case, avoid modifying the value instance between the call to `putSigned` the completion callback.
+It is possible to reuse and modify the same `dht::Value` instance, as the signature is recomputed at every call to `putSigned`. In that case, avoid modifying the value instance between the call to `putSigned` and the completion callback.
 
 Value edition in OpenDHT enforces the following requirements:
 * The value must keep the same signer.
