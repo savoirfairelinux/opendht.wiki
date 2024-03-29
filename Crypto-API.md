@@ -1,4 +1,4 @@
-OpenDHT provides a simple, easy to use C++ cryptographic API built on top on GnuTLS.
+OpenDHT provides a simple, easy to use C++ cryptographic API built on top of GnuTLS.
 
 The crypto API is exposed in the ```dht::crypto``` C++ namespace.
 
