@@ -298,7 +298,7 @@ SecureDht adds the following methods:
 void putEncrypted(const InfoHash& hash, const InfoHash& to, std::shared_ptr<Value> val, DoneCallback callback, bool permanent = false);
 ```
 This method requires `SecureDht` to be configured with a private key, used for signing.
-The public key of the recipient (`to`) will be searched with the provided certificate lookup callback or automatially on the DHT.
+The public key of the recipient (`to`) will be searched with the provided certificate or public key lookup callback, or automatically on the DHT.
 
 ```c++
 void putEncrypted(const InfoHash& hash, const crypto::PublicKey& to, Sp<Value> val, DoneCallback callback, bool permanent = false);
