@@ -278,6 +278,8 @@ The following fields of `dht::Value` are authenticated by the signature:
 * `type`
 * `data`
 
+Note that the value ID is not part of the signed data and is not authenticated by the signature.
+
 SecureDht adds the following method:
 * **PutSigned**
 ```c++
