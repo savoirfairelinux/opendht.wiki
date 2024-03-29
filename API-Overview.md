@@ -288,6 +288,7 @@ void putSigned(const InfoHash& hash, const std::shared_ptr<Value>& val, DoneCall
 
 This method requires `SecureDht` to be configured with a private key, used for signing.
 
+#### Value edition
 Value edition is only possible with signed values. It allows to replace a value at a specific key and value id with a different content.
 
 To edit a value, perform multiple calls to `putSigned` with the same key and value id.
