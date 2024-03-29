@@ -268,7 +268,7 @@ As a layer on top of `Dht`, `SecureDht` can also be used for plain values. Metho
 
 #### Signed values
 
-The user can know is a `dht::Value` provided by `::get` and `::listen` is signed by checking the `owner` field of the Value (which would be the public key of the signer). The public key ID of the signer can then be checked with `value->owner->getId()` or `value->owner->getLongId()`.
+The user can know if a `dht::Value` provided by `::get` and `::listen` is signed by checking the `owner` field of the Value (which would be the public key of the signer). The public key ID of the signer can then be checked with `value->owner->getId()` or `value->owner->getLongId()`.
 
 The following fields of `dht::Value` are authenticated by the signature:
 * `owner`
