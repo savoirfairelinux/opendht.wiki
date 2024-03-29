@@ -256,11 +256,11 @@ q2.isSatisfiedBy(q3); // false
 ```
 
 ### dht::SecureDht
-This class extends dht::Dht, and provides the same API methods (get, put, listen). It adds a public-key cryptography layer on top of the DHT. 
+This class extends `dht::Dht`, and provides the same API methods (get, put, listen). It adds a public-key cryptography layer on top of the DHT. 
 
 A user-provided Identity (RSA key pair and optional Certificate) can be used for signing and decryption.
 
-If SecureDht is configured with a Certificate, it will be published on the DHT, and automatically retrieved by other nodes in order to identify, authentify and encrypt values exchanged on the DHT.
+If `SecureDht` is configured with a Certificate, it will be published on the DHT, and automatically retrieved by other nodes in order to identify, authentify and encrypt values exchanged on the DHT.
 
 Values returned by `SecureDht::get` and `SecureDht::listen` are checked beforehand and filtered: signed values are dropped if their signature verification fails. Similarly, encrypted values that can't be decrypted are dropped.
 
@@ -292,7 +292,7 @@ This method requires `SecureDht` to be configured with a private key, used for s
 Value edition is only possible with signed values. It allows to replace a value at a specific key and value id with a different content.
 
 To edit a value, perform multiple calls to `putSigned` with the same key and value id.
-It is possible to reuse the same dht::Value instance, as the signature is recomputed at every call to putSigned. In that case, avoid modifying the value between the call to putSigned the completion callback.
+It is possible to reuse the same dht::Value instance, as the signature is recomputed at every call to putSigned. In that case, avoid modifying the value instance between the call to `putSigned` the completion callback.
 
 Value edition in OpenDHT enforces the following requirements:
 * The value must keep the same signer.
