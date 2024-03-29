@@ -303,7 +303,7 @@ The public key of the recipient (`to`) will be searched with the provided certif
 ```c++
 void putEncrypted(const InfoHash& hash, const crypto::PublicKey& to, Sp<Value> val, DoneCallback callback, bool permanent = false);
 ```
-This method allows to provide the full recipient private key directly.
+This method allows to provide the full recipient public key directly.
 
 ### dht::DhtRunner
 DhtRunner provides a thread-safe access to the running DHT instance and exposes all methods from SecureDht. See more information here : [Running a node in your program](Running-a-node-in-your-program)
