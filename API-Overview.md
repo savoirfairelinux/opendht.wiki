@@ -258,9 +258,11 @@ q2.isSatisfiedBy(q3); // false
 ### dht::SecureDht
 This class extends dht::Dht, and provides the same API methods (get, put, listen). It adds a public-key cryptography layer on top of the DHT. A user-provided or generated Identity (RSA key pair) will be used for signing and decrypting.
 
-Values returned to the user by `::get` and `::listen` are checked beforehand and filtered: signed values are dropped if their signature verification fails. Similarly, encrypted values that we can't decrypt are dropped, or provided decrypted to the user if we can.
+Values returned by `::get` and `::listen` are checked beforehand and filtered: signed values are dropped if their signature verification fails. Similarly, encrypted values that can't be decrypted are dropped.
 
-The user can know if a value was encrypted by checking the `recipient` field of the Value (which should be our public key ID).
+The user can know is a value is signed by checking the `owner` field of the Value (which would be the public key of the signer). The public key ID of the signer can then be checked with `value->owner->getId()` or `value->owner->getLongId()`.
+
+The user can know if a value was received encrypted by checking the `recipient` field of the Value (which would be our public key ID if the value was encrypted for us).
 
 As a layer on top of `Dht`, `SecureDht` can also be used for plain values. Methods like `get` and `put` will behave the same as `Dht` for non-encrypted and non-signed values.
 
