@@ -290,7 +290,7 @@ This method requires `SecureDht` to be configured with a private key, used for s
 
 The user can know if a value was received encrypted by checking the `recipient` field of the Value (which would be our public key ID if the value was encrypted for us).
 
-On OpenDHT, encrypted values are always also privately signed (the signature is only visible to the recipient).
+On OpenDHT, encrypted values are always also privately signed (the signature is only visible to the recipient). Every field of `dht::Value`  authenticated by the signature is also concealed to everyone but the recipient when using encryption.
 
 SecureDht adds the following methods:
 * **PutEncrypted**
