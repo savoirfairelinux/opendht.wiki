@@ -256,26 +256,54 @@ q2.isSatisfiedBy(q3); // false
 ```
 
 ### dht::SecureDht
-This class extends dht::Dht, and provides the same API methods (get, put, listen). It adds a public-key cryptography layer on top of the DHT. A user-provided or generated Identity (RSA key pair) will be used for signing and decrypting.
+This class extends dht::Dht, and provides the same API methods (get, put, listen). It adds a public-key cryptography layer on top of the DHT. 
 
-Values returned by `::get` and `::listen` are checked beforehand and filtered: signed values are dropped if their signature verification fails. Similarly, encrypted values that can't be decrypted are dropped.
+A user-provided Identity (RSA key pair and optional Certificate) can be used for signing and decryption.
 
-The user can know is a value is signed by checking the `owner` field of the Value (which would be the public key of the signer). The public key ID of the signer can then be checked with `value->owner->getId()` or `value->owner->getLongId()`.
+If SecureDht is configured with a Certificate, it will be published on the DHT, and automatically retrieved by other nodes in order to identify, authentify and encrypt values exchanged on the DHT.
 
-The user can know if a value was received encrypted by checking the `recipient` field of the Value (which would be our public key ID if the value was encrypted for us).
+Values returned by `SecureDht::get` and `SecureDht::listen` are checked beforehand and filtered: signed values are dropped if their signature verification fails. Similarly, encrypted values that can't be decrypted are dropped.
 
 As a layer on top of `Dht`, `SecureDht` can also be used for plain values. Methods like `get` and `put` will behave the same as `Dht` for non-encrypted and non-signed values.
 
-Additionally, SecureDht adds a few methods:
+#### Signed values
+
+The user can know is a `dht::Value` provided by `::get` and `::listen` is signed by checking the `owner` field of the Value (which would be the public key of the signer). The public key ID of the signer can then be checked with `value->owner->getId()` or `value->owner->getLongId()`.
+
+The following fields of `dht::Value` are authenticated by the signature:
+* `owner`
+* `recipient`
+* `seq`
+* `user_type`
+* `type`
+* `data`
+
+SecureDht adds the following method:
 * **PutSigned**
 ```c++
 void putSigned(const InfoHash& hash, const std::shared_ptr<Value>& val, DoneCallback callback);
 ```
 
+This method requires `SecureDht` to be configured with a private key, used for signing.
+
+#### Encrypted values
+
+The user can know if a value was received encrypted by checking the `recipient` field of the Value (which would be our public key ID if the value was encrypted for us).
+
+On OpenDHT, encrypted values are always also privately signed (the signature is only visible to the recipient).
+
+SecureDht adds the following methods:
 * **PutEncrypted**
 ```c++
-void putEncrypted(const InfoHash& hash, const InfoHash& to, std::shared_ptr<Value> val, DoneCallback callback);
+void putEncrypted(const InfoHash& hash, const InfoHash& to, std::shared_ptr<Value> val, DoneCallback callback, bool permanent = false);
 ```
+This method requires `SecureDht` to be configured with a private key, used for signing.
+The public key of the recipient (`to`) will be searched with the provided certificate lookup callback or automatially on the DHT.
+
+```c++
+void putEncrypted(const InfoHash& hash, const crypto::PublicKey& to, Sp<Value> val, DoneCallback callback, bool permanent = false);
+```
+This method allows to provide the full recipient private key directly.
 
 ### dht::DhtRunner
 DhtRunner provides a thread-safe access to the running DHT instance and exposes all methods from SecureDht. See more information here : [Running a node in your program](Running-a-node-in-your-program)
