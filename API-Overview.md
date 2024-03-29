@@ -288,6 +288,15 @@ void putSigned(const InfoHash& hash, const std::shared_ptr<Value>& val, DoneCall
 
 This method requires `SecureDht` to be configured with a private key, used for signing.
 
+Value edition is only possible with signed values. It allows to replace a value at a specific key and value id with a different content.
+
+To edit a value, perform multiple calls to `putSigned` with the same key and value id.
+It is possible to reuse the same dht::Value instance, as the signature is recomputed at every call to putSigned. In that case, avoid modifying the value between the call to putSigned the completion callback.
+
+Value edition in OpenDHT enforces the following requirements:
+* The value must keep the same signer.
+* The `seq` field of the value must be increasing. This is done automatically when performing `putSigned` multiple times on the same SecureDht instance.
+
 #### Encrypted values
 
 The user can know if a value was received encrypted by checking the `recipient` field of the Value (which would be our public key ID if the value was encrypted for us).
@@ -300,7 +309,7 @@ SecureDht adds the following methods:
 void putEncrypted(const InfoHash& hash, const InfoHash& to, std::shared_ptr<Value> val, DoneCallback callback, bool permanent = false);
 ```
 This method requires `SecureDht` to be configured with a private key, used for signing.
-The public key of the recipient (`to`) will be searched with the provided certificate or public key lookup callback, or automatically on the DHT.
+The public key of the recipient (`to`) will be searched using the provided certificate or public key lookup callback, or automatically on the DHT.
 
 ```c++
 void putEncrypted(const InfoHash& hash, const crypto::PublicKey& to, Sp<Value> val, DoneCallback callback, bool permanent = false);
