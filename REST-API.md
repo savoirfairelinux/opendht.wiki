@@ -30,7 +30,7 @@ Represents the key `{infohash}` in the distributed map.
 ### GET
 Will perform a `get` operation on the given key on the distributed map and return a list of JSON serialized values. Because we want the ability to have a callback when a Value is get, we send values one by one.
 
-For example, if someone put 2 Values for hash `2346ad27d7568ba9896f1b7da6b5991251debdf2`, `curl http://ipProxy:portProxy/2346ad27d7568ba9896f1b7da6b5991251debdf2` will give something like:
+For example, if someone put 2 Values for hash `2346ad27d7568ba9896f1b7da6b5991251debdf2`, `curl http://proxyHost/2346ad27d7568ba9896f1b7da6b5991251debdf2` will give something like:
 ```json
 {"data":"base64 of the data 1","id":"id 1","owner":"certificate","seq":0,"sig":"base64 of sig","type":3}
 {"data":"base64 of the data 2","id":"id 2","owner":"certificate","seq":0,"sig":"base64 of sig","type":3}
@@ -41,13 +41,13 @@ Note: if the value is encrypted, `data` will be replaced by `cypher`.
 ### POST
 Will perform a `put` operation on the given key on the distributed map.
 
-For example, if you want to put a Value for hash `2346ad27d7568ba9896f1b7da6b5991251debdf2`, `curl -X POST -d "@DATA" http://ipProxy:portProxy/2346ad27d7568ba9896f1b7da6b5991251debdf2` with `@DATA` a JSON serialized Value.
+For example, if you want to put a Value for hash `2346ad27d7568ba9896f1b7da6b5991251debdf2`, `curl -X POST -d '{"data":"@DATA"}' http://proxyHost/2346ad27d7568ba9896f1b7da6b5991251debdf2` with `@DATA` an arbitrary base64-encoded value.
 
 ### LISTEN
 Will perform a `listen` operation on the given key on the distributed map.
 Because we want the ability to have a callback when a Value is get, we send values one by one.
 
-For example, if someone put Values for hash `2346ad27d7568ba9896f1b7da6b5991251debdf2`, `curl -X LISTEN http://ipProxy:portProxy/2346ad27d7568ba9896f1b7da6b5991251debdf2` will give something like:
+For example, if someone put Values for hash `2346ad27d7568ba9896f1b7da6b5991251debdf2`, `curl http://proxyHost/key/2346ad27d7568ba9896f1b7da6b5991251debdf2/listen` will give something like:
 ```json
 {"data":"base64 of the data 1","id":"id 1","owner":"certificate","seq":0,"sig":"base64 of sig","type":3}
 {"data":"base64 of the data 2","id":"id 2","owner":"certificate","seq":0,"sig":"base64 of sig","type":3}
