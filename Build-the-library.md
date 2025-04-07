@@ -7,7 +7,8 @@ Build is currently tested on various GNU/Linux (including Ubuntu) and macOS.
 
 ## Build dependencies
 OpenDHT dependencies are:
-* msgpack-c 1.3+, used for data serialization.
+* [`libfmt`](https://github.com/fmtlib/fmt) for logging formatting
+* `msgpack-c` 1.3+, used for data serialization.
 * GnuTLS 3.3+, used for cryptographic operations.
 * Nettle 2.4+, a GnuTLS dependency for crypto.
 * [Argon2](https://github.com/P-H-C/phc-winner-argon2), a dependency for key stretching.
