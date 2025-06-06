@@ -1,23 +1,23 @@
 ### Install build tools
 Build tools requirements are:
-* GCC 5.2+ or Clang/LLVM
-* Autotools or CMake
+* GCC 5.2+ / Clang / MinGW / MSVC
+* GNU Autotools / CMake / Meson
 
 Build is currently tested on various GNU/Linux (including Ubuntu) and macOS.
 
 ## Build dependencies
-OpenDHT dependencies are:
-* `msgpack-c` 1.3+, used for data serialization.
-* GnuTLS 3.3+, used for cryptographic operations.
-* Nettle 2.4+, a GnuTLS dependency for crypto.
-* [Argon2](https://github.com/P-H-C/phc-winner-argon2), a dependency for key stretching.
-* Readline, an optional dependency for the DHT tools.
-* Cython, an optional dependency for the Python bindings.
-* [`libfmt`](https://github.com/fmtlib/fmt) for logging formatting, an optional dependency for Peer Discovery
 
-### Optional dependencies
-* restinio v.0.5.1.2, used for the REST API.
-* jsoncpp 1.7.4-3+, used for the REST API.
+| Library | Required Version | Description |
+|---------|------------------|-------------|
+|`msgpack-c`|`1.3+`|Data serialization engine|
+|`libgnutls`|`3.3+`|Cryptography|
+|`libnettle`|`2.4+`|Included as GnuTLS dependency|
+|[`libargon2`](https://github.com/P-H-C/phc-winner-argon2)||Key stretching engine|
+|`libreadline`||**Optional** dependency for DHT tools|
+|`jsoncpp`|`1.7.4-3+`| Data exchange for Peer Discovery |
+|`cython`|`0.29.31+`|**Optional** dependency for Python bindings (does not work in outdated Ubuntu distribution)|
+|[`libfmt`](https://github.com/fmtlib/fmt)||Log formatting, used as optional dependency for Peer Discovery|
+|`restinio`|`0.5.1.2`| **Optional** dependency - REST API controller |
 
 Follow these instructions to install OpenDHT dependencies depending on your system:
 
