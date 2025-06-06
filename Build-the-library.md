@@ -1,4 +1,5 @@
-### Install build tools
+# POSIX (Linux, MacOS, MSYS2)
+## Build Tools
 Build tools requirements are:
 * GCC 5.2+ / Clang / MinGW / MSVC
 * GNU Autotools / CMake / Meson
@@ -22,7 +23,7 @@ Build is currently tested on various GNU/Linux (including Ubuntu) and macOS.
 Follow these instructions to install OpenDHT dependencies depending on your system:
 
 ### Debian/Ubuntu
-**Ubuntu 20.04+:**
+**Ubuntu 22.04+:**
 ```sh
 # Install OpenDHT dependencies
 sudo apt install libncurses5-dev libreadline-dev nettle-dev libgnutls28-dev libargon2-0-dev libmsgpack-dev  libssl-dev libfmt-dev libjsoncpp-dev libhttp-parser-dev libasio-dev
@@ -104,3 +105,7 @@ Using either build method shown above, you can safely install OpenDHT in a diffr
 make DESTDIR=${SOME_DIR} install
 ```
 Note that `${SOME_DIR}` must be an absolute path as stated in the [GNU standards](https://www.gnu.org/prep/standards/html_node/DESTDIR.html).
+
+# Windows
+
+Work in progress: see https://github.com/savoirfairelinux/opendht/pull/750
