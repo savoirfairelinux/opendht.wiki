@@ -11,7 +11,7 @@ Build is currently tested on various GNU/Linux (including Ubuntu) and macOS.
 |---------|------------------|-------------|
 |`msgpack-c`|`1.3+`|Data serialization engine|
 |`libgnutls`|`3.3+`|Cryptography|
-|`libnettle`|`2.4+`|Included as GnuTLS dependency|
+|`libnettle`|`2.4+`|Included as explicit GnuTLS dependency|
 |[`libargon2`](https://github.com/P-H-C/phc-winner-argon2)||Key stretching engine|
 |`libreadline`||**Optional** dependency for DHT tools|
 |`jsoncpp`|`1.7.4-3+`| Data exchange for Peer Discovery |
