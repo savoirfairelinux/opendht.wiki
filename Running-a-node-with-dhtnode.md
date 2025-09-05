@@ -16,8 +16,6 @@ Then you can use your node as a bootstrap for any services that use opendht. Por
 
 ## Using the systemd service (GNU/Linux with systemd)
 
-On Debian and derivatives you might use the official [![DebianBadge](https://badges.debian.net/badges/debian/stable/dhtnode/version.svg)](https://packages.debian.org/stable/dhtnode) package
-
 OpenDHT includes a systemd service for dhtnode starting from version 1.3.4.
 To use it, build OpenDHT using CMake with the argument `-DOPENDHT_SYSTEMD=On`.
 
