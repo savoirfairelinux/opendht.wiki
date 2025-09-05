@@ -60,7 +60,7 @@ for instance:
 
 `dhtnode -b bootstrap.jami.net:4222 --proxyserver 8000` will run a node with a proxy server available on port 8000.
 
-`dhtnode --proxyclient dhtproxy.jami.net:80` will run a node using dhtproxy.jami.net port 80 as a proxy.
+`dhtnode --proxyclient dhtproxy.jami.net:80` will use dhtproxy.jami.net port 80 as a proxy.
 
 ## Commands
 
