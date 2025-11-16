@@ -22,5 +22,5 @@ OpenDHT is a distributed key-value volatile data store with the following featur
 An optional public-key cryptography layer can be used on top of the DHT. This layer allows to store signed data on the DHT. Signed values can then only be edited by their owner.
 Signed values retrieved from the DHT are automatically verified and are only presented to the user if the signature verification succeeds.
 
-The identity layer also allow publishing a certificate on the DHT, which can be used for public key discovery, and to encrypt data for other nodes. Encrypted values are always signed, and the signature is part of the encrypted data, which means that only the recipient can know who signed a value. For this reason, like standard non-signed values, encrypted values can't be edited.
+The identity layer also allow publishing a certificate on the DHT, which can be used for public key discovery, and to encrypt values for other nodes. Encrypted values are always signed, and the signature is part of the encrypted data, which means that only the recipient can know who signed a value. For this reason, like standard non-signed values, encrypted values can't be edited.
 
